@@ -14,3 +14,4 @@ An ADR records one significant decision: its context, what was decided and the c
 | [0008](0008-two-network-compose-topology.md) | Two private Docker networks, loopback-only ports |
 | [0009](0009-coding-agent-container.md) | Coding-agent container extends the LaunchCode course image |
 | [0010](0010-least-privilege-test-account.md) | Integration tests use a least-privilege MySQL account, not root |
+| [0011](0011-phased-bahmni-interoperability.md) | Phased Bahmni interoperability: permanent mock plus a real synthetic-only sandbox (Proposed) |

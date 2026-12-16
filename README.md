@@ -152,14 +152,14 @@ Individual checks:
 
 - No authentication, authorization or audit logging (reserved: Feature 3).
 - No search (reserved: Feature 1). The directory is paginated browsing only.
-- No Bahmni/OpenMRS integration (reserved: Feature 2). Design only: [docs/integration/](docs/integration/).
+- No Bahmni/OpenMRS integration yet. It's planned in three phases: mock (Feature 2), a real synthetic-only Bahmni Lite sandbox (Feature 4), then cloud infrastructure (Feature 5). Design only: [docs/integration/bahmni-openmrs.md](docs/integration/bahmni-openmrs.md).
 - Read-only. No create, update or delete of patients.
 - The chart-volume model (one volume per filing slot) is an **assumption** still to be validated with the clinic.
 - CI pipelines (GitHub Actions, GitLab CI) are not implemented yet (later course module).
 
 ## Future work
 
-- Three LaunchCode features: [docs/requirements/future-features.md](docs/requirements/future-features.md)
+- LaunchCode feature backlog (Features 1–5): [docs/requirements/future-features.md](docs/requirements/future-features.md)
 - Migration (ETL) architecture: [docs/integration/legacy-migration-etl.md](docs/integration/legacy-migration-etl.md)
 - Bahmni/OpenMRS integration design: [docs/integration/bahmni-openmrs.md](docs/integration/bahmni-openmrs.md)
 - Agentic engineering and AI Zero Trust roadmap: [docs/requirements/roadmap.md](docs/requirements/roadmap.md)

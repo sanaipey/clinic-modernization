@@ -37,5 +37,11 @@ The coding agent runs in `clinic-agent:0.1.0`, which extends the course image
 | 1 | Advanced patient and physical chart search | [future-features.md §1](../requirements/future-features.md#feature-1--advanced-patient-and-physical-chart-search) |
 | 2 | Bahmni interoperability and migration reconciliation (mock) | [§2](../requirements/future-features.md#feature-2--bahmni-interoperability-and-migration-reconciliation-mock) |
 | 3 | Authentication, authorization and audit logging | [§3](../requirements/future-features.md#feature-3--authentication-authorization-and-audit-logging) |
+| 4 | Actual Bahmni/OpenMRS sandbox interoperability (synthetic data only) | [§4](../requirements/future-features.md#feature-4--actual-bahmniopenmrs-sandbox-interoperability) |
+| 5 | Cloud infrastructure foundation | [§5](../requirements/future-features.md#feature-5--cloud-infrastructure-foundation) |
+
+Features 4 and 5 were added after `v0.1.0`. They take the Bahmni work from a mock to real
+interoperability with a synthetic-only sandbox, and then to cloud infrastructure
+([ADR-0011](../architecture/decisions/0011-phased-bahmni-interoperability.md)).
 
 Later: CI pipelines (GitHub Actions and GitLab CI), the agent harness, evaluations, and AI Zero Trust controls ([roadmap.md](../requirements/roadmap.md)).

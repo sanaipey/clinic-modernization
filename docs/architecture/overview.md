@@ -137,6 +137,12 @@ flowchart LR
 2. **Discover.** Read-only schema discovery of the *authorized* real source, in a separate approved environment.
 3. **Stage and validate.** ETL into PostgreSQL staging with validation and duplicate detection ([ETL design](../integration/legacy-migration-etl.md)).
 4. **Load via supported APIs** into Bahmni/OpenMRS, preserving legacy identifiers ([integration design](../integration/bahmni-openmrs.md)).
+   Interoperability is proven in three phases before any real use:
+   **(1)** a read-only Go adapter tested against a mock OpenMRS service,
+   **(2)** the same adapter against a real Bahmni Lite sandbox holding only synthetic data, with results in the Angular UI,
+   **(3)** a private cloud deployment defined in Terraform
+   ([ADR-0011](decisions/0011-phased-bahmni-interoperability.md)).
+   The mock stays as the repeatable test double; the sandbox is for end-to-end testing. No production clinical system is ever contacted from this project.
 5. **Reconcile.** Counts, identifiers, rejects. Idempotent retries.
 6. **Operate.** The Workbench supports chart retrieval and reconciliation while Bahmni becomes the system of record.
 

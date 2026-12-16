@@ -42,9 +42,36 @@ APIs, data sources, runtimes, cloud infrastructure and delivery pipelines.
 | Operations | Threat modeling, security auditing, observability (logs, metrics, traces) |
 
 Infrastructure to explore later: Google Cloud Platform, Terraform, Kubernetes (RBAC and
-NetworkPolicies), CI/CD security gates on **both** GitHub Actions and GitLab CI.
+NetworkPolicies), CI/CD security gates on **both** GitHub Actions and GitLab CI. See §3.
 
-## 3. Instructions vs technical enforcement (today)
+## 3. Cloud infrastructure (Phase 3 of the integration roadmap)
+
+The Bahmni integration runs in three phases
+([integration design](../integration/bahmni-openmrs.md#phased-roadmap)):
+
+| Phase | What | Backlog |
+|---|---|---|
+| 1 | Mock integration: read-only Go adapter against a mock OpenMRS service | [Feature 2](future-features.md#feature-2--bahmni-interoperability-and-migration-reconciliation-mock) |
+| 2 | Actual Bahmni: same adapter against a synthetic-only Bahmni Lite sandbox, results in the UI | [Feature 4](future-features.md#feature-4--actual-bahmniopenmrs-sandbox-interoperability) |
+| 3 | Cloud: infrastructure-as-code for a private deployment of the synthetic demo | [Feature 5](future-features.md#feature-5--cloud-infrastructure-foundation) |
+
+Phase 3 plan (Google Cloud Platform):
+
+| Area | Approach | Why |
+|---|---|---|
+| Infrastructure as code | Terraform with remote state and pinned providers. `plan` is reviewed by a human, and `apply` is a human-approved step. | Reproducible, reviewable, destroyable |
+| Compute | Start with the simplest managed option that fits. Kubernetes (GKE) only where it earns its complexity, for example running the Bahmni sandbox alongside the Workbench, with RBAC and NetworkPolicies. Decision recorded in an ADR. | Avoid needless complexity |
+| Network isolation | Private VPC and subnets, no public database endpoint, restricted egress, authenticated entry point only (no open public access) | Same principle as today's `internal` network, at cloud scale |
+| IAM | One service identity per workload, workload identity instead of keys, least-privilege roles, no standing owner access | Short-lived credentials, deny by default |
+| Secrets | Secret Manager, injected at runtime, never in state outputs, images or Git | Replaces `.env` |
+| Observability | Structured logs, metrics, health checks, uptime and error-rate alerts. No patient data in telemetry. | Operate and troubleshoot safely |
+| Supply chain and policy | Digest-pinned and scanned images, Checkov, OPA or Kyverno policies, CI security gates | Block insecure changes before deploy |
+| Cost | Estimate before first apply, budget alerts, tested `destroy` | Keep the portfolio project affordable |
+
+**Synthetic data only.** No cloud environment in this project will hold real patient data
+or connect to a production clinical system.
+
+## 4. Instructions vs technical enforcement (today)
 
 | Rule | Enforced by |
 |---|---|
@@ -53,5 +80,5 @@ NetworkPolicies), CI/CD security gates on **both** GitHub Actions and GitLab CI.
 | Services not on the LAN | **Port binding** to 127.0.0.1 |
 | Containers can't escalate | **Runtime settings** (non-root, read-only FS, cap_drop ALL, no-new-privileges) |
 | No secrets in Git | `.gitignore` plus a manual pre-commit review (automated secret scanning is planned) |
-| Agent stays in the project folder | Claude Code permission prompts (tool-level). A sandboxed container harness is planned. |
+| Agent stays in the project folder | **Container mounts** in `clinic-agent:0.1.0`: only `/workspace` and `claude-auth`, with no home directory and no Docker socket ([runbook](../runbooks/agent-container.md)). Egress is still open. |
 | No real patient data | **Policy and instructions only.** Not technically enforceable in code today. |
