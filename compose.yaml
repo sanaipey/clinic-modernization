@@ -1,0 +1,180 @@
+# Clinic Modernization & Bahmni Integration Workbench — local development stack
+# SYNTHETIC DATA DEMONSTRATION — NOT FOR CLINICAL USE. Not for public deployment.
+#
+#   docker compose up -d --build          start (first start initializes MySQL)
+#   docker compose ps                     status + health
+#   docker compose down                   stop (data volume is kept)
+#   scripts/reset-synthetic-db.sh         destroy + re-seed the SYNTHETIC database only
+#   docker compose --profile test run --rm integration-tests
+#   docker compose --profile agent run --rm agent     coding-agent shell (see docs/runbooks/agent-container.md)
+#
+# Network design (two private bridge networks):
+#   edge_net  : browser-facing. frontend <-> api. Host ports bound to 127.0.0.1 only.
+#   data_net  : internal: true (no route to the internet, no published ports).
+#               api <-> mysql, the integration-test runner and the coding agent.
+#   agent_net : ordinary bridge giving ONLY the coding agent internet egress
+#               (Claude API, npm and Go module downloads).
+# MySQL publishes NO host port at all.
+
+name: clinic-modernization
+
+services:
+  mysql:
+    image: mysql:8.4.13
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-clinic_workbench}
+      # Consumed by database/init/003_app_user.sh (read-only runtime account).
+      WORKBENCH_DB_USER: ${WORKBENCH_DB_USER:-workbench_app}
+      WORKBENCH_DB_PASSWORD: ${WORKBENCH_DB_PASSWORD:?set WORKBENCH_DB_PASSWORD in .env}
+      # Least-privilege integration-test account (only workbench_it_* databases).
+      WORKBENCH_IT_DB_USER: ${WORKBENCH_IT_DB_USER:-workbench_it}
+      WORKBENCH_IT_DB_PASSWORD: ${WORKBENCH_IT_DB_PASSWORD:?set WORKBENCH_IT_DB_PASSWORD in .env}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # Executed once, in name order, only when mysql_data is empty.
+      - ./database/migrations/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./database/seeds/002_synthetic_seed.sql:/docker-entrypoint-initdb.d/002_synthetic_seed.sql:ro
+      - ./database/init/003_app_user.sh:/docker-entrypoint-initdb.d/003_app_user.sh:ro
+    networks: [data_net]
+    healthcheck:
+      # Healthy only when the real server accepts TCP, the read-only account
+      # exists and the seed has been applied (i.e. initialization finished).
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$WORKBENCH_DB_PASSWORD\" mysql -h 127.0.0.1 -u\"$$WORKBENCH_DB_USER\" -D\"$$MYSQL_DATABASE\" -Nse \"SELECT 1 FROM schema_migrations WHERE version='002'\" | grep -q 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: runtime
+    image: clinic-api:0.1.0
+    environment:
+      WORKBENCH_HTTP_PORT: "8081"
+      WORKBENCH_DB_HOST: mysql
+      WORKBENCH_DB_PORT: "3306"
+      WORKBENCH_DB_NAME: ${MYSQL_DATABASE:-clinic_workbench}
+      WORKBENCH_DB_USER: ${WORKBENCH_DB_USER:-workbench_app}
+      WORKBENCH_DB_PASSWORD: ${WORKBENCH_DB_PASSWORD:?set WORKBENCH_DB_PASSWORD in .env}
+      WORKBENCH_LOG_LEVEL: ${WORKBENCH_LOG_LEVEL:-info}
+      WORKBENCH_REQUEST_TIMEOUT: ${WORKBENCH_REQUEST_TIMEOUT:-5s}
+      WORKBENCH_SHUTDOWN_TIMEOUT: ${WORKBENCH_SHUTDOWN_TIMEOUT:-10s}
+      WORKBENCH_DB_MAX_OPEN_CONNS: ${WORKBENCH_DB_MAX_OPEN_CONNS:-10}
+      WORKBENCH_DB_MAX_IDLE_CONNS: ${WORKBENCH_DB_MAX_IDLE_CONNS:-5}
+      WORKBENCH_DB_CONN_MAX_LIFETIME: ${WORKBENCH_DB_CONN_MAX_LIFETIME:-30m}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8081}:8081"   # for curl / debugging; loopback only
+    networks: [edge_net, data_net]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 15s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: clinic-web:0.1.0
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_HOST_PORT:-8080}:8080"
+    networks: [edge_net]
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # On-demand only: database integration tests inside the private data network.
+  integration-tests:
+    profiles: [test]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: test
+    image: clinic-api-test:0.1.0
+    environment:
+      # workbench_it may only create/drop throwaway workbench_it_* databases (no root).
+      WORKBENCH_IT_DSN: ${WORKBENCH_IT_DB_USER:-workbench_it}:${WORKBENCH_IT_DB_PASSWORD}@tcp(mysql:3306)/
+      WORKBENCH_IT_APP_DSN: ${WORKBENCH_DB_USER:-workbench_app}:${WORKBENCH_DB_PASSWORD}@tcp(mysql:3306)/${MYSQL_DATABASE:-clinic_workbench}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [data_net]
+    read_only: true
+    tmpfs:
+      - /tmp:exec,mode=1777   # go test compiles and executes test binaries here
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # On-demand only: LaunchCode coding-agent container (course image + Go/Node/MySQL client).
+  # Sandbox boundaries: project at /workspace only, Claude login in the claude-auth
+  # volume, NO home-directory mount, NO Docker socket, NO credentials baked in.
+  agent:
+    profiles: [agent]
+    build:
+      context: infrastructure/agent
+      dockerfile: Dockerfile
+    image: clinic-agent:0.1.0
+    platform: linux/amd64          # the course image is published for amd64 only
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    environment:
+      # Only limited DB accounts are passed in; the root password is never given to the agent.
+      WORKBENCH_IT_DSN: ${WORKBENCH_IT_DB_USER:-workbench_it}:${WORKBENCH_IT_DB_PASSWORD}@tcp(mysql:3306)/
+      WORKBENCH_IT_APP_DSN: ${WORKBENCH_DB_USER:-workbench_app}:${WORKBENCH_DB_PASSWORD}@tcp(mysql:3306)/${MYSQL_DATABASE:-clinic_workbench}
+    volumes:
+      - ./:/workspace
+      # Shadow the host .env (it holds the MySQL root password) with an empty file.
+      - ./infrastructure/agent/empty.env:/workspace/.env:ro
+      - claude-auth:/claude-auth
+      # amd64 node_modules for the agent, kept apart from the host's arm64 copy.
+      - agent_node_modules:/workspace/frontend/node_modules
+      - agent_go_cache:/root/.cache
+      - agent_go_mod:/root/go
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks: [agent_net, data_net]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, FSETID, KILL]
+    pids_limit: 4096
+
+networks:
+  agent_net:
+    driver: bridge
+  edge_net:
+    driver: bridge
+  data_net:
+    driver: bridge
+    internal: true
+
+volumes:
+  mysql_data:
+    name: clinic_modernization_mysql_data
+  # Created by the LaunchCode course setup; holds only the persisted Claude login.
+  claude-auth:
+    external: true
+    name: claude-auth
+  agent_node_modules:
+    name: clinic_agent_node_modules
+  agent_go_cache:
+    name: clinic_agent_go_cache
+  agent_go_mod:
+    name: clinic_agent_go_mod

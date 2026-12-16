@@ -1,0 +1,30 @@
+# scripts/validate-agent-container.sh
+# image: sha256:29f441ab4557ab3ddb79d53def12dc9836c5c1b87c075590fdd71000a7f63fa2
+# started: 2026-12-15T23:15:10Z
+==> Sandbox boundaries
+PASS  /workspace is this repository
+PASS  no Docker socket
+PASS  no docker CLI
+PASS  no host home directory mounted
+PASS  /claude-auth volume mounted
+PASS  host .env masked (empty, read-only)
+PASS  MySQL root password not in environment
+PASS  no-new-privileges set
+==> Course harness preserved
+PASS  entrypoint present
+PASS  Claude Code runs
+PASS  Claude settings present
+==> Toolchain
+      go version go1.27.5 linux/amd64
+      node v26.15.0, npm 11.21.3
+      mariadb from 11.8.9-MariaDB, client 15.2 for debian-linux-gnu (x86_64) using  EditLine wrapper
+      claude 2.1.209 (Claude Code)
+PASS  Go 1.27.5
+PASS  Node 26.15.0 first on PATH
+PASS  MySQL reachable as read-only app user
+==> Repository checks run by the agent
+PASS  Go vet + unit tests
+PASS  MySQL integration tests
+PASS  npm ci + Angular tests (Tests  26 passed)
+==> Result: ALL PASSED
+# finished: 2026-12-15T23:15:41Z exit=0

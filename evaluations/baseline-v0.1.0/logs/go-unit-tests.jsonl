@@ -1,0 +1,229 @@
+{"Time":"2026-12-15T16:12:29.429482-07:00","Action":"start","Package":"clinic-modernization/backend/cmd/api"}
+{"Time":"2026-12-15T16:12:29.42988-07:00","Action":"output","Package":"clinic-modernization/backend/cmd/api","Output":"?   \tclinic-modernization/backend/cmd/api\t[no test files]\n"}
+{"Time":"2026-12-15T16:12:29.429913-07:00","Action":"skip","Package":"clinic-modernization/backend/cmd/api","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.429922-07:00","Action":"start","Package":"clinic-modernization/backend/cmd/seedgen"}
+{"Time":"2026-12-15T16:12:29.429969-07:00","Action":"output","Package":"clinic-modernization/backend/cmd/seedgen","Output":"?   \tclinic-modernization/backend/cmd/seedgen\t[no test files]\n"}
+{"Time":"2026-12-15T16:12:29.42999-07:00","Action":"skip","Package":"clinic-modernization/backend/cmd/seedgen","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.784933-07:00","Action":"start","Package":"clinic-modernization/backend/internal/config"}
+{"Time":"2026-12-15T16:12:29.784999-07:00","Action":"start","Package":"clinic-modernization/backend/internal/domain"}
+{"Time":"2026-12-15T16:12:29.785035-07:00","Action":"output","Package":"clinic-modernization/backend/internal/domain","Output":"?   \tclinic-modernization/backend/internal/domain\t[no test files]\n"}
+{"Time":"2026-12-15T16:12:29.785058-07:00","Action":"skip","Package":"clinic-modernization/backend/internal/domain","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.802916-07:00","Action":"start","Package":"clinic-modernization/backend/internal/httpapi"}
+{"Time":"2026-12-15T16:12:29.803002-07:00","Action":"start","Package":"clinic-modernization/backend/internal/logging"}
+{"Time":"2026-12-15T16:12:29.803049-07:00","Action":"output","Package":"clinic-modernization/backend/internal/logging","Output":"?   \tclinic-modernization/backend/internal/logging\t[no test files]\n"}
+{"Time":"2026-12-15T16:12:29.80308-07:00","Action":"skip","Package":"clinic-modernization/backend/internal/logging","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.803109-07:00","Action":"start","Package":"clinic-modernization/backend/internal/repository"}
+{"Time":"2026-12-15T16:12:29.803162-07:00","Action":"output","Package":"clinic-modernization/backend/internal/repository","Output":"?   \tclinic-modernization/backend/internal/repository\t[no test files]\n"}
+{"Time":"2026-12-15T16:12:29.803181-07:00","Action":"start","Package":"clinic-modernization/backend/internal/repository/memory"}
+{"Time":"2026-12-15T16:12:29.803207-07:00","Action":"output","Package":"clinic-modernization/backend/internal/repository/memory","Output":"?   \tclinic-modernization/backend/internal/repository/memory\t[no test files]\n"}
+{"Time":"2026-12-15T16:12:29.803223-07:00","Action":"start","Package":"clinic-modernization/backend/internal/repository/mysql"}
+{"Time":"2026-12-15T16:12:29.803184-07:00","Action":"skip","Package":"clinic-modernization/backend/internal/repository","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.803272-07:00","Action":"output","Package":"clinic-modernization/backend/internal/repository/mysql","Output":"?   \tclinic-modernization/backend/internal/repository/mysql\t[no test files]\n"}
+{"Time":"2026-12-15T16:12:29.803304-07:00","Action":"skip","Package":"clinic-modernization/backend/internal/repository/mysql","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.803227-07:00","Action":"skip","Package":"clinic-modernization/backend/internal/repository/memory","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.803317-07:00","Action":"start","Package":"clinic-modernization/backend/internal/seed"}
+{"Time":"2026-12-15T16:12:29.803466-07:00","Action":"start","Package":"clinic-modernization/backend/internal/service"}
+{"Time":"2026-12-15T16:12:29.803624-07:00","Action":"start","Package":"clinic-modernization/backend/internal/validation"}
+{"Time":"2026-12-15T16:12:29.878825-07:00","Action":"run","Package":"clinic-modernization/backend/internal/seed","Test":"TestGenerateIsDeterministic"}
+{"Time":"2026-12-15T16:12:29.878973-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestGenerateIsDeterministic","Output":"=== RUN   TestGenerateIsDeterministic\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879099-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadDefaults"}
+{"Time":"2026-12-15T16:12:29.879121-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadDefaults","Output":"=== RUN   TestLoadDefaults\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879112-07:00","Action":"run","Package":"clinic-modernization/backend/internal/validation","Test":"TestParseID"}
+{"Time":"2026-12-15T16:12:29.879147-07:00","Action":"output","Package":"clinic-modernization/backend/internal/validation","Test":"TestParseID","Output":"=== RUN   TestParseID\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879115-07:00","Action":"run","Package":"clinic-modernization/backend/internal/service","Test":"TestListPatientsPagination"}
+{"Time":"2026-12-15T16:12:29.879175-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Test":"TestListPatientsPagination","Output":"=== RUN   TestListPatientsPagination\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879185-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Test":"TestListPatientsPagination","Output":"--- PASS: TestListPatientsPagination (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879192-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/service","Test":"TestListPatientsPagination","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879137-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadDefaults","Output":"--- PASS: TestLoadDefaults (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879237-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadDefaults","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879165-07:00","Action":"output","Package":"clinic-modernization/backend/internal/validation","Test":"TestParseID","Output":"--- PASS: TestParseID (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.87927-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/validation","Test":"TestParseID","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879279-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRequiresCredentials"}
+{"Time":"2026-12-15T16:12:29.879355-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRequiresCredentials","Output":"=== RUN   TestLoadRequiresCredentials\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879377-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRequiresCredentials","Output":"--- PASS: TestLoadRequiresCredentials (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879201-07:00","Action":"run","Package":"clinic-modernization/backend/internal/service","Test":"TestNotFoundForUnknownPatient"}
+{"Time":"2026-12-15T16:12:29.879408-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Test":"TestNotFoundForUnknownPatient","Output":"=== RUN   TestNotFoundForUnknownPatient\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879424-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Test":"TestNotFoundForUnknownPatient","Output":"--- PASS: TestNotFoundForUnknownPatient (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879447-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/service","Test":"TestNotFoundForUnknownPatient","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879459-07:00","Action":"run","Package":"clinic-modernization/backend/internal/service","Test":"TestPatientWithoutVisitsReturnsEmptyList"}
+{"Time":"2026-12-15T16:12:29.879466-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Test":"TestPatientWithoutVisitsReturnsEmptyList","Output":"=== RUN   TestPatientWithoutVisitsReturnsEmptyList\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879338-07:00","Action":"run","Package":"clinic-modernization/backend/internal/validation","Test":"TestParsePagination"}
+{"Time":"2026-12-15T16:12:29.879516-07:00","Action":"output","Package":"clinic-modernization/backend/internal/validation","Test":"TestParsePagination","Output":"=== RUN   TestParsePagination\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879387-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRequiresCredentials","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879548-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues"}
+{"Time":"2026-12-15T16:12:29.87956-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues","Output":"=== RUN   TestLoadRejectsInvalidValues\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.87949-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Test":"TestPatientWithoutVisitsReturnsEmptyList","Output":"--- PASS: TestPatientWithoutVisitsReturnsEmptyList (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.87958-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/service","Test":"TestPatientWithoutVisitsReturnsEmptyList","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879534-07:00","Action":"output","Package":"clinic-modernization/backend/internal/validation","Test":"TestParsePagination","Output":"--- PASS: TestParsePagination (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879602-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/validation","Test":"TestParsePagination","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879609-07:00","Action":"output","Package":"clinic-modernization/backend/internal/validation","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879594-07:00","Action":"run","Package":"clinic-modernization/backend/internal/service","Test":"TestRepositoryErrorsPropagate"}
+{"Time":"2026-12-15T16:12:29.879633-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Test":"TestRepositoryErrorsPropagate","Output":"=== RUN   TestRepositoryErrorsPropagate\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879647-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Test":"TestRepositoryErrorsPropagate","Output":"--- PASS: TestRepositoryErrorsPropagate (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879656-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/service","Test":"TestRepositoryErrorsPropagate","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879671-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879569-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_HTTP_PORT"}
+{"Time":"2026-12-15T16:12:29.879694-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_HTTP_PORT","Output":"=== RUN   TestLoadRejectsInvalidValues/WORKBENCH_HTTP_PORT\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879714-07:00","Action":"output","Package":"clinic-modernization/backend/internal/validation","Output":"ok  \tclinic-modernization/backend/internal/validation\t0.076s\n"}
+{"Time":"2026-12-15T16:12:29.879735-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/validation","Elapsed":0.076}
+{"Time":"2026-12-15T16:12:29.879716-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_HTTP_PORT","Output":"--- PASS: TestLoadRejectsInvalidValues/WORKBENCH_HTTP_PORT (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879765-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_HTTP_PORT","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879778-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_REQUEST_TIMEOUT"}
+{"Time":"2026-12-15T16:12:29.879786-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_REQUEST_TIMEOUT","Output":"=== RUN   TestLoadRejectsInvalidValues/WORKBENCH_REQUEST_TIMEOUT\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879799-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_REQUEST_TIMEOUT","Output":"--- PASS: TestLoadRejectsInvalidValues/WORKBENCH_REQUEST_TIMEOUT (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879809-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_REQUEST_TIMEOUT","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879822-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_LOG_LEVEL"}
+{"Time":"2026-12-15T16:12:29.879835-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_LOG_LEVEL","Output":"=== RUN   TestLoadRejectsInvalidValues/WORKBENCH_LOG_LEVEL\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879894-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_LOG_LEVEL","Output":"--- PASS: TestLoadRejectsInvalidValues/WORKBENCH_LOG_LEVEL (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.879935-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_LOG_LEVEL","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.879944-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_DB_MAX_IDLE_CONNS"}
+{"Time":"2026-12-15T16:12:29.87995-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_DB_MAX_IDLE_CONNS","Output":"=== RUN   TestLoadRejectsInvalidValues/WORKBENCH_DB_MAX_IDLE_CONNS\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.87987-07:00","Action":"output","Package":"clinic-modernization/backend/internal/service","Output":"ok  \tclinic-modernization/backend/internal/service\t0.076s\n"}
+{"Time":"2026-12-15T16:12:29.880014-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/service","Elapsed":0.077}
+{"Time":"2026-12-15T16:12:29.87997-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_DB_MAX_IDLE_CONNS","Output":"--- PASS: TestLoadRejectsInvalidValues/WORKBENCH_DB_MAX_IDLE_CONNS (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.880052-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues/WORKBENCH_DB_MAX_IDLE_CONNS","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.880083-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues","Output":"--- PASS: TestLoadRejectsInvalidValues (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.880096-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestLoadRejectsInvalidValues","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.880126-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestSecretsNeverAppearInStringOrErrors"}
+{"Time":"2026-12-15T16:12:29.880132-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestSecretsNeverAppearInStringOrErrors","Output":"=== RUN   TestSecretsNeverAppearInStringOrErrors\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.880142-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestSecretsNeverAppearInStringOrErrors","Output":"--- PASS: TestSecretsNeverAppearInStringOrErrors (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.880165-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestSecretsNeverAppearInStringOrErrors","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.880174-07:00","Action":"run","Package":"clinic-modernization/backend/internal/config","Test":"TestDSN"}
+{"Time":"2026-12-15T16:12:29.880185-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestDSN","Output":"=== RUN   TestDSN\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.880197-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Test":"TestDSN","Output":"--- PASS: TestDSN (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.880204-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Test":"TestDSN","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.880215-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.880246-07:00","Action":"output","Package":"clinic-modernization/backend/internal/config","Output":"ok  \tclinic-modernization/backend/internal/config\t0.095s\n"}
+{"Time":"2026-12-15T16:12:29.880255-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/config","Elapsed":0.095}
+{"Time":"2026-12-15T16:12:29.901246-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestGenerateIsDeterministic","Output":"--- PASS: TestGenerateIsDeterministic (0.02s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.90127-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/seed","Test":"TestGenerateIsDeterministic","Elapsed":0.02}
+{"Time":"2026-12-15T16:12:29.901278-07:00","Action":"run","Package":"clinic-modernization/backend/internal/seed","Test":"TestCommittedSeedFileMatchesGenerator"}
+{"Time":"2026-12-15T16:12:29.901286-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestCommittedSeedFileMatchesGenerator","Output":"=== RUN   TestCommittedSeedFileMatchesGenerator\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.90232-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestHealth"}
+{"Time":"2026-12-15T16:12:29.902351-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestHealth","Output":"=== RUN   TestHealth\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903275-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestHealth","Output":"--- PASS: TestHealth (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903284-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestHealth","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.90329-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestReadiness"}
+{"Time":"2026-12-15T16:12:29.903294-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestReadiness","Output":"=== RUN   TestReadiness\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.90339-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestReadiness","Output":"--- PASS: TestReadiness (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903397-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestReadiness","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.903401-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsDefaultPagination"}
+{"Time":"2026-12-15T16:12:29.903405-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsDefaultPagination","Output":"=== RUN   TestListPatientsDefaultPagination\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903661-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsDefaultPagination","Output":"--- PASS: TestListPatientsDefaultPagination (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903679-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsDefaultPagination","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.903685-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsCustomPage"}
+{"Time":"2026-12-15T16:12:29.90369-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsCustomPage","Output":"=== RUN   TestListPatientsCustomPage\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903793-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsCustomPage","Output":"--- PASS: TestListPatientsCustomPage (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903802-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsCustomPage","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.903807-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination"}
+{"Time":"2026-12-15T16:12:29.903811-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination","Output":"=== RUN   TestListPatientsInvalidPagination\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903864-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=0"}
+{"Time":"2026-12-15T16:12:29.903869-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=0","Output":"=== RUN   TestListPatientsInvalidPagination/page=0\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.90394-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=0","Output":"--- PASS: TestListPatientsInvalidPagination/page=0 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903947-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=0","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.903951-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=-2"}
+{"Time":"2026-12-15T16:12:29.903955-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=-2","Output":"=== RUN   TestListPatientsInvalidPagination/page=-2\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.903996-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=-2","Output":"--- PASS: TestListPatientsInvalidPagination/page=-2 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904002-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=-2","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904009-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=abc"}
+{"Time":"2026-12-15T16:12:29.904013-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=abc","Output":"=== RUN   TestListPatientsInvalidPagination/page=abc\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904019-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=abc","Output":"--- PASS: TestListPatientsInvalidPagination/page=abc (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904024-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=abc","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904036-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page_size=0"}
+{"Time":"2026-12-15T16:12:29.90404-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page_size=0","Output":"=== RUN   TestListPatientsInvalidPagination/page_size=0\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904046-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page_size=0","Output":"--- PASS: TestListPatientsInvalidPagination/page_size=0 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904051-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page_size=0","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904055-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page_size=101"}
+{"Time":"2026-12-15T16:12:29.90406-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page_size=101","Output":"=== RUN   TestListPatientsInvalidPagination/page_size=101\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904068-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page_size=101","Output":"--- PASS: TestListPatientsInvalidPagination/page_size=101 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904073-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page_size=101","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904077-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=1\u0026page=2"}
+{"Time":"2026-12-15T16:12:29.904082-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=1\u0026page=2","Output":"=== RUN   TestListPatientsInvalidPagination/page=1\u0026page=2\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904088-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=1\u0026page=2","Output":"--- PASS: TestListPatientsInvalidPagination/page=1\u0026page=2 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904092-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination/page=1\u0026page=2","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904097-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination","Output":"--- PASS: TestListPatientsInvalidPagination (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904101-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestListPatientsInvalidPagination","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904105-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestGetPatient"}
+{"Time":"2026-12-15T16:12:29.904109-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestGetPatient","Output":"=== RUN   TestGetPatient\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904242-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestGetPatient","Output":"--- PASS: TestGetPatient (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904249-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestGetPatient","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904253-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestGetPatientDatesAndNulls"}
+{"Time":"2026-12-15T16:12:29.904256-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestGetPatientDatesAndNulls","Output":"=== RUN   TestGetPatientDatesAndNulls\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904364-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestGetPatientDatesAndNulls","Output":"--- PASS: TestGetPatientDatesAndNulls (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904371-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestGetPatientDatesAndNulls","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904376-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestPatientNotFound"}
+{"Time":"2026-12-15T16:12:29.904379-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestPatientNotFound","Output":"=== RUN   TestPatientNotFound\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904458-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestPatientNotFound","Output":"--- PASS: TestPatientNotFound (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904466-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestPatientNotFound","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.90447-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestInvalidPatientIDs"}
+{"Time":"2026-12-15T16:12:29.904479-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestInvalidPatientIDs","Output":"=== RUN   TestInvalidPatientIDs\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.90471-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestInvalidPatientIDs","Output":"--- PASS: TestInvalidPatientIDs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904717-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestInvalidPatientIDs","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904721-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestChartsSingleVolumeWithLocationPath"}
+{"Time":"2026-12-15T16:12:29.904725-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestChartsSingleVolumeWithLocationPath","Output":"=== RUN   TestChartsSingleVolumeWithLocationPath\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904846-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestChartsSingleVolumeWithLocationPath","Output":"--- PASS: TestChartsSingleVolumeWithLocationPath (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904853-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestChartsSingleVolumeWithLocationPath","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904857-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestChartsMultipleVolumesInDifferentRooms"}
+{"Time":"2026-12-15T16:12:29.904862-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestChartsMultipleVolumesInDifferentRooms","Output":"=== RUN   TestChartsMultipleVolumesInDifferentRooms\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.904983-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestChartsMultipleVolumesInDifferentRooms","Output":"--- PASS: TestChartsMultipleVolumesInDifferentRooms (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.90499-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestChartsMultipleVolumesInDifferentRooms","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.904995-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestVisits"}
+{"Time":"2026-12-15T16:12:29.904999-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestVisits","Output":"=== RUN   TestVisits\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.905091-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestVisits","Output":"--- PASS: TestVisits (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.905097-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestVisits","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.905101-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestSummary"}
+{"Time":"2026-12-15T16:12:29.905105-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestSummary","Output":"=== RUN   TestSummary\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.905226-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestSummary","Output":"--- PASS: TestSummary (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.905233-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestSummary","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.905237-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestRepositoryErrorIsGeneric500"}
+{"Time":"2026-12-15T16:12:29.905241-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestRepositoryErrorIsGeneric500","Output":"=== RUN   TestRepositoryErrorIsGeneric500\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.905342-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestRepositoryErrorIsGeneric500","Output":"--- PASS: TestRepositoryErrorIsGeneric500 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.90535-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestRepositoryErrorIsGeneric500","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.905354-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestRequestTimeout"}
+{"Time":"2026-12-15T16:12:29.905357-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestRequestTimeout","Output":"=== RUN   TestRequestTimeout\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.90848-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestCommittedSeedFileMatchesGenerator","Output":"--- PASS: TestCommittedSeedFileMatchesGenerator (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.908489-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/seed","Test":"TestCommittedSeedFileMatchesGenerator","Elapsed":0.01}
+{"Time":"2026-12-15T16:12:29.908495-07:00","Action":"run","Package":"clinic-modernization/backend/internal/seed","Test":"TestRejectsTooFewPatients"}
+{"Time":"2026-12-15T16:12:29.9085-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestRejectsTooFewPatients","Output":"=== RUN   TestRejectsTooFewPatients\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.908507-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestRejectsTooFewPatients","Output":"--- PASS: TestRejectsTooFewPatients (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.908512-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/seed","Test":"TestRejectsTooFewPatients","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.908516-07:00","Action":"run","Package":"clinic-modernization/backend/internal/seed","Test":"TestCountsAndReferentialIntegrity"}
+{"Time":"2026-12-15T16:12:29.90852-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestCountsAndReferentialIntegrity","Output":"=== RUN   TestCountsAndReferentialIntegrity\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.910727-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestCountsAndReferentialIntegrity","Output":"--- PASS: TestCountsAndReferentialIntegrity (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.91074-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/seed","Test":"TestCountsAndReferentialIntegrity","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.910745-07:00","Action":"run","Package":"clinic-modernization/backend/internal/seed","Test":"TestBusinessIdentifiersAreUniqueAndSynthetic"}
+{"Time":"2026-12-15T16:12:29.910749-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestBusinessIdentifiersAreUniqueAndSynthetic","Output":"=== RUN   TestBusinessIdentifiersAreUniqueAndSynthetic\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.913185-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestBusinessIdentifiersAreUniqueAndSynthetic","Output":"--- PASS: TestBusinessIdentifiersAreUniqueAndSynthetic (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.913193-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/seed","Test":"TestBusinessIdentifiersAreUniqueAndSynthetic","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.913203-07:00","Action":"run","Package":"clinic-modernization/backend/internal/seed","Test":"TestEdgeCasesArePresent"}
+{"Time":"2026-12-15T16:12:29.913208-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestEdgeCasesArePresent","Output":"=== RUN   TestEdgeCasesArePresent\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.915782-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestEdgeCasesArePresent","Output":"--- PASS: TestEdgeCasesArePresent (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.91579-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/seed","Test":"TestEdgeCasesArePresent","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.915795-07:00","Action":"run","Package":"clinic-modernization/backend/internal/seed","Test":"TestSQLEscaping"}
+{"Time":"2026-12-15T16:12:29.915799-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestSQLEscaping","Output":"=== RUN   TestSQLEscaping\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.915823-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Test":"TestSQLEscaping","Output":"--- PASS: TestSQLEscaping (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.915829-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/seed","Test":"TestSQLEscaping","Elapsed":0}
+{"Time":"2026-12-15T16:12:29.915833-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:29.916783-07:00","Action":"output","Package":"clinic-modernization/backend/internal/seed","Output":"ok  \tclinic-modernization/backend/internal/seed\t0.113s\n"}
+{"Time":"2026-12-15T16:12:29.916803-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/seed","Elapsed":0.114}
+{"Time":"2026-12-15T16:12:30.106218-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestRequestTimeout","Output":"--- PASS: TestRequestTimeout (0.20s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.106343-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestRequestTimeout","Elapsed":0.2}
+{"Time":"2026-12-15T16:12:30.106425-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestReadOnlyAndUnknownRoutes"}
+{"Time":"2026-12-15T16:12:30.106452-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestReadOnlyAndUnknownRoutes","Output":"=== RUN   TestReadOnlyAndUnknownRoutes\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.106898-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestReadOnlyAndUnknownRoutes","Output":"--- PASS: TestReadOnlyAndUnknownRoutes (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.106953-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestReadOnlyAndUnknownRoutes","Elapsed":0}
+{"Time":"2026-12-15T16:12:30.107013-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestSecurityHeadersAndRequestID"}
+{"Time":"2026-12-15T16:12:30.107034-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestSecurityHeadersAndRequestID","Output":"=== RUN   TestSecurityHeadersAndRequestID\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.107499-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestSecurityHeadersAndRequestID","Output":"--- PASS: TestSecurityHeadersAndRequestID (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.107547-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestSecurityHeadersAndRequestID","Elapsed":0}
+{"Time":"2026-12-15T16:12:30.107569-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestLogsExcludePatientData"}
+{"Time":"2026-12-15T16:12:30.107585-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestLogsExcludePatientData","Output":"=== RUN   TestLogsExcludePatientData\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.10799-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestLogsExcludePatientData","Output":"--- PASS: TestLogsExcludePatientData (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.108047-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestLogsExcludePatientData","Elapsed":0}
+{"Time":"2026-12-15T16:12:30.108077-07:00","Action":"run","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestPanicRecovery"}
+{"Time":"2026-12-15T16:12:30.108105-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestPanicRecovery","Output":"=== RUN   TestPanicRecovery\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.10816-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestPanicRecovery","Output":"--- PASS: TestPanicRecovery (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.108184-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Test":"TestPanicRecovery","Elapsed":0}
+{"Time":"2026-12-15T16:12:30.108245-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-15T16:12:30.110289-07:00","Action":"output","Package":"clinic-modernization/backend/internal/httpapi","Output":"ok  \tclinic-modernization/backend/internal/httpapi\t0.307s\n"}
+{"Time":"2026-12-15T16:12:30.110336-07:00","Action":"pass","Package":"clinic-modernization/backend/internal/httpapi","Elapsed":0.307}

@@ -1,0 +1,193 @@
+# scripts/validate.sh --integration
+# started: 2026-12-15T23:11:29Z
+
+==> Go formatting (gofmt -l)
+
+==> Go static analysis (go vet)
+
+==> Go vet incl. integration tests
+
+==> Go build (go build ./...)
+
+==> Go unit tests (go test ./...)
+?   	clinic-modernization/backend/cmd/api	[no test files]
+?   	clinic-modernization/backend/cmd/seedgen	[no test files]
+ok  	clinic-modernization/backend/internal/config	0.242s
+?   	clinic-modernization/backend/internal/domain	[no test files]
+ok  	clinic-modernization/backend/internal/httpapi	0.401s
+?   	clinic-modernization/backend/internal/logging	[no test files]
+?   	clinic-modernization/backend/internal/repository	[no test files]
+?   	clinic-modernization/backend/internal/repository/memory	[no test files]
+?   	clinic-modernization/backend/internal/repository/mysql	[no test files]
+ok  	clinic-modernization/backend/internal/seed	0.210s
+ok  	clinic-modernization/backend/internal/service	0.173s
+ok  	clinic-modernization/backend/internal/validation	0.173s
+
+==> Frontend dependencies (npm ci)
+
+added 292 packages in 16s
+
+==> Angular unit tests (ng test)
+❯ Building...
+✔ Building...
+Initial chunk files                          | Names                                     |  Raw size
+spec-app-features-patients-patient-detail.js | spec-app-features-patients-patient-detail |  33.90 kB | 
+spec-app-features-patients-patient-list.js   | spec-app-features-patients-patient-list   |  21.86 kB | 
+spec-app-features-dashboard-dashboard.js     | spec-app-features-dashboard-dashboard     |  13.25 kB | 
+styles.css                                   | styles                                    |   9.24 kB | 
+spec-app-app.js                              | spec-app-app                              |   6.08 kB | 
+chunk-RSTWSNOR.js                            | -                                         |   4.80 kB | 
+chunk-CWKSUM5Y.js                            | -                                         |   3.60 kB | 
+spec-app-core-api.service.js                 | spec-app-core-api.service                 |   3.50 kB | 
+chunk-QAHUS5DA.js                            | -                                         |   3.16 kB | 
+chunk-TR53WZGI.js                            | -                                         |   2.77 kB | 
+spec-app-shared-shared.js                    | spec-app-shared-shared                    |   2.72 kB | 
+init-testbed.js                              | init-testbed                              |   2.41 kB | 
+vitest-mock-patch.js                         | vitest-mock-patch                         | 988 bytes | 
+init-compiler.js                             | init-compiler                             | 166 bytes | 
+
+                                             | Initial total                             | 108.44 kB
+
+Application bundle generation complete. [1.776 seconds] - 2026-12-15T23:11:51.318Z
+
+
+ RUN  v5.1.2 /work
+
+ ✓  clinic-web  src/app/core/api.service.spec.ts (5 tests) 39ms
+ ✓  clinic-web  src/app/shared/shared.spec.ts (5 tests) 73ms
+ ✓  clinic-web  src/app/app.spec.ts (2 tests) 94ms
+ ✓  clinic-web  src/app/features/dashboard/dashboard.spec.ts (2 tests) 101ms
+ ✓  clinic-web  src/app/features/patients/patient-list.spec.ts (5 tests) 141ms
+ ✓  clinic-web  src/app/features/patients/patient-detail.spec.ts (7 tests) 170ms
+
+ Test Files  6 passed (6)
+      Tests  26 passed (26)
+   Start at  23:11:51
+   Duration  2.90s (environment 66%, setup 21%, transform 5%, tests 4%, import 3%)
+
+
+==> Angular production build (ng build)
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-H6GPQY6M.js    | main          | 285.29 kB |                78.02 kB
+styles-JCSFJBCU.css | styles        |   7.44 kB |                 1.80 kB
+
+                    | Initial total | 292.73 kB |                79.81 kB
+
+Application bundle generation complete. [2.395 seconds] - 2026-12-15T23:11:58.399Z
+
+Output location: /work/dist/clinic-web
+
+
+==> MySQL integration tests
+ Container clinic-modernization-mysql-1 Running 
+ Container clinic-modernization-mysql-1 Waiting 
+ Container clinic-modernization-mysql-1 Healthy 
+ Image clinic-api-test:0.1.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 933B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.71kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 0.7s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/golang:1.27.5-alpine
+#5 DONE 0.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 170B done
+#6 DONE 0.0s
+
+#7 [deps 1/4] FROM docker.io/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
+#7 resolve docker.io/library/golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 transferring context: 792.19kB 0.0s done
+#8 DONE 0.0s
+
+#9 [deps 3/4] COPY backend/go.mod backend/go.sum ./
+#9 CACHED
+
+#10 [deps 2/4] WORKDIR /src/backend
+#10 CACHED
+
+#11 [deps 4/4] RUN go mod download && go mod verify
+#11 CACHED
+
+#12 [test 1/3] COPY backend/ ./
+#12 DONE 0.0s
+
+#13 [test 2/3] COPY database/ /src/database/
+#13 DONE 0.0s
+
+#14 [test 3/3] RUN go vet ./... && go vet -tags=integration ./...     && chown -R 65532:65532 /go/pkg/mod
+#14 DONE 7.7s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 2.9s done
+#15 exporting manifest sha256:cf76ae01b9c201e80e67223b65889f73fd841e930b013117ead8084027f7cfe5 done
+#15 exporting config sha256:933ec8340605a53c3dfb5bf46ade1bcdb4f521c793a8ac2fc3245543b9363920 done
+#15 exporting attestation manifest sha256:0921242cf385cb2467dffbf774b36b9462ed0d42edd3532899bb2db643343ea7 done
+#15 exporting manifest list sha256:645969d30dccb7e7a2dcdda566aa33463d280c43a63b77ded3212da1d4297822 done
+#15 naming to docker.io/library/clinic-api-test:0.1.0 done
+#15 unpacking to docker.io/library/clinic-api-test:0.1.0
+#15 unpacking to docker.io/library/clinic-api-test:0.1.0 0.6s done
+#15 DONE 3.5s
+
+#16 resolving provenance for metadata file
+#16 DONE 0.0s
+ Image clinic-api-test:0.1.0 Built 
+ Container clinic-modernization-mysql-1 Running 
+ Container clinic-modernization-mysql-1 Waiting 
+ Container clinic-modernization-mysql-1 Healthy 
+ Container clinic-modernization-integration-tests-run-bde20380aacb Creating 
+ Container clinic-modernization-integration-tests-run-bde20380aacb Created 
+=== RUN   TestInitializationAppliedMigrationsAndSeed
+--- PASS: TestInitializationAppliedMigrationsAndSeed (0.00s)
+=== RUN   TestInitializationIsRepeatable
+--- PASS: TestInitializationIsRepeatable (0.31s)
+=== RUN   TestForeignKeyConstraints
+--- PASS: TestForeignKeyConstraints (0.00s)
+=== RUN   TestUniqueIdentifierConstraints
+--- PASS: TestUniqueIdentifierConstraints (0.00s)
+=== RUN   TestCheckConstraints
+--- PASS: TestCheckConstraints (0.00s)
+=== RUN   TestStoreListAndCount
+--- PASS: TestStoreListAndCount (0.00s)
+=== RUN   TestStoreGetPatientWithHistoricalIdentifiers
+--- PASS: TestStoreGetPatientWithHistoricalIdentifiers (0.00s)
+=== RUN   TestStoreChartsWithMultipleVolumesAndLocations
+--- PASS: TestStoreChartsWithMultipleVolumesAndLocations (0.00s)
+=== RUN   TestStoreVisitsEmptyForPatientWithoutVisits
+--- PASS: TestStoreVisitsEmptyForPatientWithoutVisits (0.00s)
+=== RUN   TestStoreSummaryMatchesSeed
+--- PASS: TestStoreSummaryMatchesSeed (0.00s)
+=== RUN   TestRuntimeAccountIsReadOnly
+--- PASS: TestRuntimeAccountIsReadOnly (0.00s)
+=== RUN   TestTestAccountCannotReadDemoDatabase
+--- PASS: TestTestAccountCannotReadDemoDatabase (0.00s)
+PASS
+ok  	clinic-modernization/backend/internal/repository/mysql	0.636s
+
+==> Summary
+PASS  Go formatting (gofmt -l)
+PASS  Go static analysis (go vet)
+PASS  Go vet incl. integration tests
+PASS  Go build (go build ./...)
+PASS  Go unit tests (go test ./...)
+PASS  Frontend dependencies (npm ci)
+PASS  Angular unit tests (ng test)
+PASS  Angular production build (ng build)
+PASS  MySQL integration tests
+# finished: 2026-12-15T23:12:21Z exit=0

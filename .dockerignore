@@ -1,0 +1,6 @@
+# Build context for backend/Dockerfile is the repo root: send only what it needs.
+*
+!backend/
+!database/
+backend/bin/
+**/*.test
