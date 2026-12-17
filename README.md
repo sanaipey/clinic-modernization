@@ -170,11 +170,13 @@ Individual checks:
 backend/            Go API (cmd/api, cmd/seedgen, internal/...) + Dockerfile
 frontend/           Angular app + nginx.conf + Dockerfile
 database/           migrations/ (schema), seeds/ (generated), init/ (read-only user)
-infrastructure/     agent/ (coding-agent Dockerfile)
+infrastructure/     agent/empty.env (masks .env inside the agent container)
 scripts/            validate, integration tests, agent-container check, safe reset, frontend helper
 docs/               architecture/, database/, integration/, requirements/, runbooks/, launchcode/
 evaluations/        baseline-v0.1.0/ (frozen starter baseline); later evaluation runs go alongside
-demo/               reserved for real screenshots/GIF/walkthrough (empty by design)
+demo/               reserved for real screenshots/GIF/walkthrough (README only so far)
+Dockerfile          the coding-agent image (clinic-agent); Dockerfile.dockerignore keeps its context empty
 compose.yaml        local stack (+ profiles: test, agent)
+setup.md            how to run the coding agent safely, with verification output
 VERSION             current SemVer version
 ```

@@ -1,0 +1,4 @@
+$ claude --version
+2.1.209 (Claude Code)
+$ claude -p "<smoke-test prompt>" --allowedTools "Read,Glob,Grep,Write" --disallowedTools "Bash,WebFetch,WebSearch" --permission-mode acceptEdits
+`/workspace/agent-summary.md` written — 38 lines.
