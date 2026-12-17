@@ -8,6 +8,18 @@ answers are **provisional** and will be revisited as the agentic system grows.
 Full operating detail: [docs/runbooks/agent-container.md](docs/runbooks/agent-container.md).
 Design and accepted risks: [ADR-0009](docs/architecture/decisions/0009-coding-agent-container.md).
 
+## Quick reference
+
+| Required item | Value | Detail |
+|---|---|---|
+| Docker build command | `docker compose --profile agent build agent` | §1 |
+| Docker run command | `docker compose --profile agent run --rm agent`, then `claude` inside | §2 |
+| Mounted path | this repository only (`./`) → `/workspace`; host `.env` masked by an empty read-only file | §2, §4 |
+| Network mode | user-defined bridge networks (not `host`): `agent_net` for internet egress, `data_net` internal for MySQL only | §2 |
+| Smoke-test prompt and command | headless `claude -p "Smoke test. Summarize this repository's structure ..."`, Read/Glob/Grep/Write only | §5 |
+| Smoke-test terminal output | copied verbatim, exit code 0 | §5 |
+| Security decisions | provisional answers, to be revisited during the course | §6 |
+
 ## 1. Build
 
 From the repository root (Docker Desktop running, `.env` created from `.env.example`):
