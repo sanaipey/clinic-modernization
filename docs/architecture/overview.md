@@ -30,7 +30,7 @@ operational support. Bahmni/OpenMRS is the intended clinical system of record (s
 | `api` | Read-only REST API, input validation, JSON envelopes, structured logs | Go 1.27 | `nonroot`, read-only FS, distroless |
 | `mysql` | Synthetic legacy source database | MySQL 8.4.13 | official image |
 | `integration-tests` | On-demand test runner (compose profile `test`), DB account `workbench_it` | Go toolchain image | UID 65532, read-only FS |
-| `agent` | On-demand coding-agent shell (compose profile `agent`) | `clinic-agent:0.1.0` (course image + Go/Node) | root in container, caps reduced, no Docker socket ([ADR-0009](decisions/0009-coding-agent-container.md)) |
+| `agent` | On-demand coding-agent shell (compose profile `agent`) | `clinic-agent:0.2.0` (course image + Go/Node, root `Dockerfile`) | root in container, caps reduced, no Docker socket ([ADR-0009](decisions/0009-coding-agent-container.md)) |
 
 ### Request flow
 

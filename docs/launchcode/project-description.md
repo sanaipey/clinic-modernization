@@ -27,7 +27,7 @@ It is tagged **`v0.1.0`** (Semantic Versioning). What was verified at that tag i
 measurements will be collected separately in new folders under `evaluations/` and never
 overwrite that baseline.
 
-The coding agent runs in `clinic-agent:0.1.0`, which extends the course image
+The coding agent runs in `clinic-agent:0.2.0`, which extends the course image
 ([ADR-0009](../architecture/decisions/0009-coding-agent-container.md),
 [runbook](../runbooks/agent-container.md)).
 

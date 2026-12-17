@@ -1,0 +1,5 @@
+# Build context for the root Dockerfile (clinic-agent): send NOTHING.
+# The agent image copies no files from the repository, so .env and source
+# code can never enter it. (BuildKit uses <Dockerfile>.dockerignore in
+# preference to the root .dockerignore, which serves backend/Dockerfile.)
+*

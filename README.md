@@ -39,7 +39,7 @@ vendor, hard-to-reach historical records, slow chart retrieval, and the need to
 | UI (Angular) | Dashboard, paginated patient directory, patient record with physical chart retrieval path and visit history. Loading, empty and error states. Responsive and accessible. |
 | Runtime | Docker Compose: MySQL, API, nginx frontend. Two private networks, persistent named volume, health checks, non-root read-only containers. |
 | Tests | 75 automated tests: 37 Go unit, 12 MySQL integration, 26 Angular. All passing (see [testing summary](docs/launchcode/testing-summary.md) and the frozen [v0.1.0 baseline](evaluations/baseline-v0.1.0/README.md)). |
-| Agent environment | `clinic-agent:0.1.0`: the LaunchCode course image plus Go, Node and the MySQL client. Mounts only `/workspace` and `claude-auth`, with no Docker socket ([runbook](docs/runbooks/agent-container.md)). |
+| Agent environment | `clinic-agent:0.2.0`, built from the root [`Dockerfile`](Dockerfile): the LaunchCode course image plus Go, Node and the MySQL client. Mounts only `/workspace` and `claude-auth`, with no Docker socket ([runbook](docs/runbooks/agent-container.md)). |
 
 ## Architecture
 
@@ -68,10 +68,10 @@ decisions: [docs/architecture/decisions/](docs/architecture/decisions/).
 | Node (build only) | Node.js LTS | `node:26.15.0-alpine` |
 | Web server | nginx unprivileged | `nginxinc/nginx-unprivileged:1.30.6-alpine` |
 | API runtime | distroless static, nonroot | `gcr.io/distroless/static-debian12:nonroot` |
-| Coding agent | LaunchCode course image (pinned by digest) + Go, Node, mariadb-client | `clinic-agent:0.1.0` |
+| Coding agent | LaunchCode course image (pinned by digest) + Go, Node, mariadb-client | `clinic-agent:0.2.0` |
 
 Images and the git tag follow Semantic Versioning: `clinic-api:0.1.0`, `clinic-web:0.1.0`,
-`clinic-agent:0.1.0`, tag `v0.1.0`, and [`VERSION`](VERSION).
+`clinic-agent:0.2.0` (0.1.0 at the `v0.1.0` baseline), tag `v0.1.0`, and [`VERSION`](VERSION).
 
 Exact frontend dependency versions are locked in `frontend/package-lock.json`, and Go
 module hashes are locked in `backend/go.sum`.

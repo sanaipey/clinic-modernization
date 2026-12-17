@@ -42,6 +42,12 @@ It distinguishes **implemented**, **tested**, **planned** and **unverified** ite
 - **Agent image** ([ADR-0009](../architecture/decisions/0009-coding-agent-container.md)). `clinic-agent:0.1.0` extends the course image, pinned by digest. Inspection found the course image is amd64-only, Debian 13, runs as root, and its entrypoint persists `/claude-auth/.credentials.json`. It has Claude Code 2.1.209, Debian Node 20 (too old for Angular 22), and no Go or MySQL client. The image adds Go 1.27.5, Node 26.15.0 and mariadb-client. Validated with `scripts/validate-agent-container.sh`: 19/19 PASS.
 - **Baseline frozen** at [evaluations/baseline-v0.1.0/](../../evaluations/baseline-v0.1.0/README.md): 75 tests (37 Go, 26 Angular, 12 integration). The earlier 74-test run predates the extra isolation test.
 
+## Agent Dockerfile consolidation (2026-12-16, approved by the owner)
+- **Order of events.** The agent image `clinic-agent:0.1.0` (`infrastructure/agent/Dockerfile`) was created at `v0.1.0`, before the Module 1 exercise asked for the course starter. The starter `module_1/Dockerfile` was then copied unmodified (`403bcc4`) and adapted as a standalone non-root image (`0ca3357`).
+- **Decision.** Keep one agent Dockerfile, at the repository root, built on the pinned course image so the harness and `claude-auth` login persistence are kept ([ADR-0009 amendment](../architecture/decisions/0009-coding-agent-container.md)). `infrastructure/agent/Dockerfile` and its `.dockerignore` were removed. `Dockerfile.dockerignore` keeps the build context empty. Image tag bumped to `clinic-agent:0.2.0`; `0.1.0` is kept for the baseline.
+- **Lint.** `docker build --check --platform linux/amd64 .` reports one warning, `InvalidBaseImagePlatform` (the course image is amd64-only on an arm64 host). The `v0.1.0` agent Dockerfile gives the same warning, so it is not new.
+- **Results.** `docker compose --profile agent build agent` succeeded. `scripts/validate-agent-container.sh`: 19/19 PASS (Go 1.27.5, Node 26.15.0, npm 11.21.3, Claude Code 2.1.209). `scripts/validate.sh --integration`: 9/9 steps PASS (Angular 26 passed, MySQL integration 12 passed, all Go packages ok).
+
 ## Verified behaviours (manual, through the running stack)
 - `/health` 200, `/ready` 200, `/api/v1/patients/0` 400, `/api/v1/patients/999999` 404, `page_size=500` 400, `POST` 405.
 - Patient 2 charts: Volume 1 in `Records Room C (Archive) → Cabinet 1 → Drawer 1 → File 1`, Volumes 2–3 in Records Room A.

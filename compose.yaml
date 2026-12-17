@@ -127,9 +127,9 @@ services:
   agent:
     profiles: [agent]
     build:
-      context: infrastructure/agent
-      dockerfile: Dockerfile
-    image: clinic-agent:0.1.0
+      context: .
+      dockerfile: Dockerfile          # root Dockerfile; Dockerfile.dockerignore keeps the context empty
+    image: clinic-agent:0.2.0
     platform: linux/amd64          # the course image is published for amd64 only
     stdin_open: true
     tty: true

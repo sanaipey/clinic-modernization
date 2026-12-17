@@ -1,8 +1,12 @@
-# Runbook: the coding-agent container (`clinic-agent:0.1.0`)
+# Runbook: the coding-agent container (`clinic-agent:0.2.0`)
 
 The coding agent (Claude Code from the LaunchCode course image) runs **inside a container**,
 not on your Mac. The container can see this repository and nothing else from your machine.
 Design and accepted risks: [ADR-0009](../architecture/decisions/0009-coding-agent-container.md).
+
+The image is built from the repository-root [`Dockerfile`](../../Dockerfile), the only agent
+Dockerfile. (`clinic-agent:0.1.0`, built from the former `infrastructure/agent/Dockerfile`, is
+kept only as the image the v0.1.0 baseline evidence refers to.)
 
 Run every command from the repository root.
 
@@ -67,8 +71,8 @@ It takes about 2 minutes under emulation and checks:
 3. **Toolchain.** Go 1.27.5 and Node 26.15.0 are first on PATH, and MySQL is reachable as the read-only user.
 4. **The agent can do real work.** Go vet and unit tests pass, MySQL integration tests pass, and `npm ci` plus the Angular tests pass.
 
-It prints `PASS`/`FAIL` per line and exits non-zero on any failure. The baseline result is
-in [evaluations/baseline-v0.1.0/logs/agent-container-validation.log](../../evaluations/baseline-v0.1.0/logs/agent-container-validation.log).
+It prints `PASS`/`FAIL` per line and exits non-zero on any failure. The v0.1.0 baseline result
+(for `clinic-agent:0.1.0`) is in [evaluations/baseline-v0.1.0/logs/agent-container-validation.log](../../evaluations/baseline-v0.1.0/logs/agent-container-validation.log).
 
 ## 5. Running checks from inside the agent shell
 

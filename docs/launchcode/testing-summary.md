@@ -49,7 +49,7 @@ throwaway `workbench_it_*` databases.
 | `TestTestAccountCannotReadDemoDatabase` | The test account can't SELECT from or DELETE in the demo database (1142) |
 
 ## Agent container validation
-`scripts/validate-agent-container.sh` runs `scripts/agent-selfcheck.sh` inside `clinic-agent:0.1.0`.
+`scripts/validate-agent-container.sh` runs `scripts/agent-selfcheck.sh` inside the `clinic-agent` image (0.1.0 at the baseline, 0.2.0 since the Dockerfile consolidation).
 Result: **all 19 checks PASS**. It covers sandbox boundaries, the course harness, the toolchain,
 and Go unit, MySQL integration and Angular tests run by the agent
 ([runbook](../runbooks/agent-container.md#4-validate-the-container)).
