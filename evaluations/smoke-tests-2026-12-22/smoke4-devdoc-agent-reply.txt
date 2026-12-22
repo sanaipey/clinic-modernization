@@ -1,0 +1,8 @@
+Gaps found (not covered by existing docs):
+
+- Frontend live-reload workflow (`ng serve --proxy-config proxy.conf.json`) is never documented, even though `frontend/proxy.conf.json` and the `start` npm script exist and target the compose API port.
+- The agent container's base image (`us-central1-docker.pkg.dev/.../agentic_engineer_1`) is private; `docs/runbooks/agent-container.md` says it's "pulled during course setup" but no doc explains how to get registry access outside that course — a blocker for building the agent image from scratch.
+- No CONTRIBUTING-style conventions anywhere (branch naming, commit style, PR process) for a new contributor.
+- No single short entry point tying the already-good but fragmented docs (README quick start, local-development.md, setup.md, agent-container.md) together for someone brand new to the repo.
+
+`/workspace/DEVELOPMENT.md` is 39 lines. Only that file was created/modified.

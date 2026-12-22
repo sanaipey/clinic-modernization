@@ -1,0 +1,37 @@
+## Results
+
+**1. Backend — `gofmt -l .`**
+```
+(no output)
+```
+No files flagged.
+
+**2. Backend — `go vet ./...`**
+```
+(no output)
+```
+No issues found.
+
+**3. Frontend setup**
+`node_modules` already present — skipped `npm ci`.
+
+**4. Frontend — `npx prettier --check "src/**/*.{ts,html,css}"`**
+Exit code 1 — 16 files flagged:
+- src/app/app.spec.ts
+- src/app/app.ts
+- src/app/core/api.service.spec.ts
+- src/app/core/api.service.ts
+- src/app/core/loadable.ts
+- src/app/core/models.ts
+- src/app/features/dashboard/dashboard.spec.ts
+- src/app/features/dashboard/dashboard.ts
+- src/app/features/patients/patient-detail.spec.ts
+- src/app/features/patients/patient-detail.ts
+- src/app/features/patients/patient-list.spec.ts
+- src/app/features/patients/patient-list.ts
+- src/app/shared/format.ts
+- src/app/shared/location-path.ts
+- src/app/shared/shared.spec.ts
+- src/styles.css
+
+No files were modified (check-only mode; no `-w` or `--write` used).

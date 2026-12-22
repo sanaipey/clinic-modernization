@@ -196,6 +196,18 @@ The agent's file is kept **unedited** as evidence in
 [evaluations/smoke-test-2026-12-16/](evaluations/smoke-test-2026-12-16/agent-summary.md),
 with the raw terminal output.
 
+**Additional smoke tests (2026-12-22).** The other four example tasks were also run, each with
+only the tools it needed (web access and subagents disabled), and each result was checked
+independently on the host. Commands, unedited agent replies and the helper script are in
+[evaluations/smoke-tests-2026-12-22/](evaluations/smoke-tests-2026-12-22/README.md).
+
+| Task | Result | What the independent check found |
+|---|---|---|
+| Run the existing tests and summarize | Passed | Accurate: vet clean, Go packages `ok`, 26 Angular tests passed |
+| Create one low-risk test file | Passed | `logging_test.go` (2 tests, 6 subtests) passes on the host; kept |
+| Draft a short `DEVELOPMENT.md` | Draft **not adopted** | Its main command cannot work, and one claim was unsupported |
+| Linters and formatters, check-only | Passed, nothing changed | Prettier flags 16 frontend files; `validate.sh` doesn't run Prettier |
+
 Note: `claude -p` also reads standard input, so a script piped into `bash -s` should not
 contain commands after the `claude` line (they are consumed by Claude instead of run).
 

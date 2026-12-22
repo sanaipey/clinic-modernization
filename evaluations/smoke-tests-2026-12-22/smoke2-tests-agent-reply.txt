@@ -1,0 +1,9 @@
+All commands ran without modifying any files.
+
+**Backend**
+1. `go vet ./...` — **PASS** (no output/issues)
+2. `go test -count=1 ./...` — **PASS**: 5 packages with tests all `ok` (config, httpapi, seed, service, validation); 6 packages reported `[no test files]`
+
+**Frontend**
+1. `npm ci --no-audit --no-fund` — **PASS**: added 292 packages (a few unrelated npm warnings about deprecated sub-dependency and install-scripts, not errors)
+2. `npx ng test --watch=false` — **PASS**: 6 test files, 26 tests, all passed (duration 4.55s)

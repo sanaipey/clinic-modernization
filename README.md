@@ -38,7 +38,7 @@ vendor, hard-to-reach historical records, slow chart retrieval, and the need to
 | API (Go) | Read-only REST: `/health`, `/ready`, `/api/v1/summary`, `/api/v1/patients` (paginated), `/api/v1/patients/{id}`, `/{id}/charts`, `/{id}/visits`. |
 | UI (Angular) | Dashboard, paginated patient directory, patient record with physical chart retrieval path and visit history. Loading, empty and error states. Responsive and accessible. |
 | Runtime | Docker Compose: MySQL, API, nginx frontend. Two private networks, persistent named volume, health checks, non-root read-only containers. |
-| Tests | 75 automated tests: 37 Go unit, 12 MySQL integration, 26 Angular. All passing (see [testing summary](docs/launchcode/testing-summary.md) and the frozen [v0.1.0 baseline](evaluations/baseline-v0.1.0/README.md)). |
+| Tests | 77 automated tests: 39 Go unit, 12 MySQL integration, 26 Angular. All passing (see [testing summary](docs/launchcode/testing-summary.md) and the frozen [v0.1.0 baseline](evaluations/baseline-v0.1.0/README.md)). |
 | Agent environment | `clinic-agent:0.2.0`, built from the root [`Dockerfile`](Dockerfile): the LaunchCode course image plus Go, Node and the MySQL client. Mounts only `/workspace` and `claude-auth`, with no Docker socket ([runbook](docs/runbooks/agent-container.md)). |
 
 ## Architecture

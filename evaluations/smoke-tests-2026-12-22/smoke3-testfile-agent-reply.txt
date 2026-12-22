@@ -1,0 +1,15 @@
+gofmt reported no issues (empty output), `go vet` was clean, and `go test` passed.
+
+Created `backend/internal/logging/logging_test.go` only; no existing files touched.
+
+Test names and results (all PASS):
+- `TestNew_LevelFiltering` with subtests:
+  - `debug_level_logs_debug_and_above` — PASS
+  - `info_level_filters_debug` — PASS
+  - `warn_level_filters_debug_and_info` — PASS
+  - `error_level_filters_debug_and_info` — PASS
+  - `unknown_level_defaults_to_info` — PASS
+  - `empty_level_defaults_to_info` — PASS
+- `TestNew_EmitsJSONWithServiceField` — PASS
+
+Overall: `ok clinic-modernization/backend/internal/logging 0.065s`

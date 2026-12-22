@@ -1,0 +1,39 @@
+# Development
+
+Start here, then follow the docs below for detail. This file only covers gaps those docs
+leave open — it does not repeat them.
+
+## Start here
+
+1. [README.md Quick start](README.md#quick-start) — `.env`, build, first run.
+2. [docs/runbooks/local-development.md](docs/runbooks/local-development.md) — day-to-day
+   operations: start/stop, logs, DB access, testing, reset.
+3. [setup.md](setup.md) and [docs/runbooks/agent-container.md](docs/runbooks/agent-container.md)
+   — only needed if you're running the Claude Code coding agent in its container.
+
+## Gaps not covered by the above
+
+**Frontend live-reload isn't documented anywhere.** `frontend/proxy.conf.json` and the
+`start` script in `frontend/package.json` (`ng serve --proxy-config proxy.conf.json`)
+exist but no doc mentions them. To iterate on the UI with hot reload against the running
+API, with `api` already up (`docker compose up -d --build`):
+
+```bash
+scripts/frontend.sh npx ng serve --proxy-config proxy.conf.json
+```
+
+This proxies `/api` and `/ready` to `http://127.0.0.1:8081` (the compose `api` port), so
+start `api` first.
+
+**The agent container's base image is private and not documented for setup outside the
+LaunchCode course.** [docs/runbooks/agent-container.md](docs/runbooks/agent-container.md#1-one-time-prerequisites)
+says the course image (`us-central1-docker.pkg.dev/hire-human/hire-human-ai/agentic_engineer_1`,
+pinned by digest in the root [`Dockerfile`](Dockerfile)) is "pulled during course setup," but
+no file in this repo says how to authenticate to that registry or pull the image yourself.
+If `docker compose --profile agent build agent` fails to pull the base image, you need
+registry access from the LaunchCode course; this repo assumes you already have it.
+
+**No contribution conventions are documented.** There is no CONTRIBUTING.md: nothing here
+states a branch-naming scheme, commit-message style, or PR process. Match the style of
+existing commits (`git log`) and keep the scope of a change narrow (see the root `README.md`
+"Current limitations" and "Future work" for what's intentionally out of scope right now).

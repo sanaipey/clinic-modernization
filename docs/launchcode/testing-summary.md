@@ -15,6 +15,8 @@ Frozen baseline with raw logs: [evaluations/baseline-v0.1.0/](../../evaluations/
 | Angular production build | `ng build` | PASS: 292.7 kB raw, 79.8 kB transferred |
 | MySQL integration tests | `go test -tags=integration` against `mysql:8.4.13` | **PASS: 12 tests** |
 
+**Update 2026-12-22.** The table records the `v0.1.0` run. Since then an agent smoke test added `backend/internal/logging/logging_test.go`, so Go unit tests are now **39 (55 including subtests)**, all passing, and the total is **77** ([evidence](../../evaluations/smoke-tests-2026-12-22/README.md)).
+
 Plus manual end-to-end checks through the running stack (curl and browser): all endpoints
 gave the expected status codes, the UI rendered on desktop and mobile widths, there were no
 console errors after the CSP fix, data persisted across `docker compose down`/`up`, and the
