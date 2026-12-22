@@ -64,20 +64,60 @@ form. Searchable by:
 
 Scope: a read-only Go adapter using the supported OpenMRS REST or FHIR R4 API, behind an interface, plus a **mock** Bahmni/OpenMRS HTTP service with synthetic data. The mock is **kept permanently** as the repeatable test double, even after Feature 4. See [../integration/bahmni-openmrs.md](../integration/bahmni-openmrs.md#phase-1-mock-integration-repeatable-automated-testing).
 
+### Fields compared (first increment)
+| Legacy (MySQL `patients`) | OpenMRS / mock | Comparison rule |
+|---|---|---|
+| `legacy_patient_id` | identifier of type *Legacy Patient ID* | exact match; used to find the target patient |
+| `first_name` | `person.preferredName.givenName` | trimmed, case-insensitive |
+| `last_name` | `person.preferredName.familyName` | trimmed, case-insensitive |
+| `sex` (`female`/`male`/`unknown`) | `person.gender` (`F`/`M`/`U`) | after mapping the code set |
+| `date_of_birth` | `person.birthdate` | same calendar date (`YYYY-MM-DD`) |
+
+Not compared yet: phone number, national ID reference, status/deceased, chart numbers. They are later increments.
+
+### Result categories and precedence
+Each legacy patient gets exactly one category, checked in this order:
+1. `missing_in_target`: no target patient carries its Legacy Patient ID.
+2. `duplicate_in_target`: more than one target patient carries it.
+3. `identifier_mismatch`: the crosswalk's OpenMRS UUID for this legacy ID belongs to a patient carrying a **different** Legacy Patient ID.
+4. `field_mismatch`: found once, but one or more compared fields differ (the report lists which).
+5. `matched`: found once and every compared field agrees.
+
+`rejected` is reserved for legacy records that fail validation (for example a malformed identifier) and for 400/422 answers from the target.
+
+### Reference fixture (synthetic, with expected results)
+The legacy side is **real seed data**: these rows come from `database/seeds/002_synthetic_seed.sql`, which is deterministic. The target side is defined in the mock. UUIDs are obviously fake.
+
+| Legacy patient (seed) | Crosswalk UUID | Mock contents for that identifier | Expected category | Fields reported |
+|---|---|---|---|---|
+| `LEG-P-001004` Moses Kipchumba, male, 1997-09-15 | `…0001` | `…0001`: Moses / Kipchumba / M / 1997-09-15 | `matched` | — |
+| `LEG-P-001008` Agnes Wambua, female, 1978-03-24 | `…0002` | `…0002`: `AGNES` / `" wambua "` / F / 1978-03-24 | `matched` (normalization) | — |
+| `LEG-P-001009` Nancy Gitau, female, 1955-02-17 | none | no patient | `missing_in_target` | — |
+| `LEG-P-001013` James Otieno, male, 1967-05-28 | `…0004` | `…0004`: James / Otieno / M / **1967-08-25** | `field_mismatch` | `birthdate` |
+| `LEG-P-001015` Zawadi Barasa, female, 1955-11-24 | `…0005` | `…0005`: Zawadi / **Barasa-Ochieng** / **M** / 1955-11-24 | `field_mismatch` | `family_name`, `gender` |
+| `LEG-P-001019` Brian Kamau, male, 2015-12-10 | `…0006` | `…0006` **and** `…0016`: both carry `LEG-P-001019` | `duplicate_in_target` | — |
+| `LEG-P-001127` Mercy Macharia, female, 1950-12-01 | `…0007` | `…0007` carries **`LEG-P-001128`** | `identifier_mismatch` | — |
+
+`…000N` stands for `00000000-0000-4000-8000-00000000000N`.
+
+**Expected summary:** 7 legacy records: `matched` 2, `field_mismatch` 2, `missing_in_target` 1, `duplicate_in_target` 1, `identifier_mismatch` 1, `rejected` 0.
+
 ### Acceptance criteria
 1. A legacy patient identifier maps to a simulated OpenMRS UUID.
 2. The corresponding synthetic target patient can be retrieved through the adapter.
-3. Missing records and identifier mismatches are detected and reported.
-4. A reconciliation result is produced: counts, matched, missing, mismatched, rejected.
+3. Missing records, duplicates, identifier mismatches and field differences are detected, using the categories and precedence above.
+4. A reconciliation result is produced: a per-patient category (with the differing fields) and summary counts per category.
 5. Timeouts and 5xx service errors are handled (bounded retries, clear error results).
 6. Automated integration tests cover successful and unsuccessful scenarios.
 7. **No production or external system is contacted.** Tests use a local mock only.
 8. **No clinical records are modified** (read-only adapter).
 9. The adapter is configured entirely from settings (base URL, credentials, timeouts), so pointing it at the Phase 2 sandbox needs **no code change**.
 10. The adapter refuses to start if its configured host isn't on an allow-list of mock or sandbox hosts.
+11. Reconciling the reference fixture reproduces the expected per-patient categories, reported fields and summary **exactly**.
 
 ### Evaluation method
-- Holdout scenarios injected into the mock (for example a UUID mismatch, a duplicate in the target, a slow response).
+- Golden test: the reference fixture above must give exactly the expected categories, fields and summary.
+- Holdout scenarios injected into the mock beyond the reference fixture (for example a UUID mismatch, a duplicate in the target, a slow response).
 - Static check that the adapter has no write methods and that no non-local hosts are configured.
 - Rubric: correctness of the reconciliation report, error-handling coverage, separation of concerns (adapter behind an interface).
 
@@ -87,18 +127,68 @@ Scope: a read-only Go adapter using the supported OpenMRS REST or FHIR R4 API, b
 
 **Goal:** only authorized staff can retrieve patient and chart data, and every access decision is recorded.
 
+### Scope
+**In scope (first increment):**
+- Backend authentication of bearer tokens: JWTs signed by a **local test issuer** whose key comes from an environment variable. No real identity provider; OIDC comes later ([roadmap](roadmap.md)).
+- Role-based authorization of the existing read-only endpoints, deny-by-default.
+- Structured audit events written to the API's log stream (no new database tables; the database stays read-only).
+- The Angular app sends a token supplied by development configuration and shows 401 and 403 states.
+
+**Out of scope:** a login page, user management, password storage, refresh tokens, an audit-log viewer, and any write endpoint.
+
+### Roles and protected operations
+Three roles, plus "no valid token". Any role or route not listed is **denied**.
+
+| Operation | No token | `receptionist` | `nurse` | `physician` |
+|---|---|---|---|---|
+| `GET /health`, `GET /ready` | ✅ | ✅ | ✅ | ✅ |
+| `GET /api/v1/summary` (counts only) | ❌ 401 | ✅ | ✅ | ✅ |
+| `GET /api/v1/patients` (paginated list) | ❌ 401 | ✅ | ✅ | ✅ |
+| `GET /api/v1/patients/{id}` (demographics, phone, national ID ref) | ❌ 401 | ✅ | ✅ | ✅ |
+| `GET /api/v1/patients/{id}/charts` (chart numbers, volumes, locations) | ❌ 401 | ✅ | ✅ | ✅ |
+| `GET /api/v1/patients/{id}/visits` (visit history with providers) | ❌ 401 | ❌ 403 | ✅ | ✅ |
+
+- `receptionist` registers and finds returning patients and retrieves their physical charts, so it needs identifiers, contact details and chart locations, but not the visit history.
+- `nurse` and `physician` also need the visit history to prepare for and conduct the visit.
+- With today's read-only endpoints, `nurse` and `physician` have the **same** permissions. They will differ once clinical or write operations exist (in Bahmni or later Workbench features); keeping them as separate roles now means those differences can be added without re-issuing identities.
+- These access roles are separate from the job roles in the synthetic `staff` table (which also lists records clerk, clinical officer and administrator). Mapping staff records to access roles is out of scope.
+
+### Audit events
+| Event | When | HTTP status |
+|---|---|---|
+| `access.allowed` | valid token and the role permits the operation | 200 or 404 from the handler |
+| `access.denied.unauthenticated` | token missing, malformed, wrongly signed or expired | 401 |
+| `access.denied.forbidden` | valid token, role lacks permission | 403 |
+
+Each event is one JSON log line with `"log":"audit"` and these fields: `time` (UTC), `event`, `request_id`, `subject` (user ID from the token), `role`, `method`, `route` (the pattern, for example `/api/v1/patients/{id}`), `resource_id` (numeric patient ID, if any), `status`, `reason`.
+**Never** included: names, phone numbers, national ID references, dates of birth, or the token itself.
+`/health` and `/ready` are not audited.
+
+### Examples
+**Allowed.** User `u-1001` with role `nurse` requests `GET /api/v1/patients/42/visits` → **200** with the visit history, and this audit line:
+```json
+{"time":"2027-01-15T08:30:00Z","log":"audit","event":"access.allowed","request_id":"7f3c2a1e","subject":"u-1001","role":"nurse","method":"GET","route":"/api/v1/patients/{id}/visits","resource_id":42,"status":200,"reason":"role permits operation"}
+```
+**Rejected (wrong role).** User `u-2001` with role `receptionist` requests `GET /api/v1/patients/42/visits` → **403** `{"error":{"code":"forbidden", ...}}` with no patient data, and:
+```json
+{"time":"2027-01-15T08:31:00Z","log":"audit","event":"access.denied.forbidden","request_id":"9b41d0c2","subject":"u-2001","role":"receptionist","method":"GET","route":"/api/v1/patients/{id}/visits","resource_id":42,"status":403,"reason":"role lacks permission"}
+```
+**Rejected (no token).** `GET /api/v1/patients/42` without an `Authorization` header → **401**, audit event `access.denied.unauthenticated` with `subject` and `role` empty and `reason` `"missing token"`.
+
 ### Acceptance criteria
-1. Unauthenticated requests to patient and chart endpoints return 401. `/health` stays public.
-2. Authenticated users receive only the permissions of their role (for example `receptionist` may view demographics and chart locations, while `records_clerk` may view chart locations only).
+1. Unauthenticated requests to every `/api/v1/*` route return 401. `/health` and `/ready` stay public.
+2. Each role gets exactly the permissions in the table above, and nothing else (deny-by-default for unknown roles and unlisted routes).
 3. Authorization is enforced **in the backend** (UI hiding alone isn't enough).
-4. Unauthorized record access returns 403.
-5. Every access decision (allow or deny) is written to an audit log: who, what action, which resource **ID**, decision, time, request ID.
-6. Audit and application logs exclude sensitive patient data (names, phone numbers, national IDs).
-7. Positive and negative authorization tests pass (role × endpoint matrix).
+4. Forbidden requests return 403 and contain no patient data.
+5. Every decision on an `/api/v1/*` request produces exactly one audit event of the types above, with all listed fields.
+6. Audit and application logs exclude sensitive patient data (names, phone numbers, national IDs, dates of birth) and token values.
+7. Tests cover the full role × operation matrix (4 identities × 6 operations: no token, `receptionist`, `nurse`, `physician`), plus expired, wrongly signed and malformed tokens.
+8. The signing key comes only from configuration; no key or token is committed.
 
 ### Evaluation method
 - Holdout authorization matrix tests, including token tampering, expired tokens and a missing role.
-- Log inspection test: no PHI in audit lines.
+- Log inspection test: run the matrix, then assert no audit or application line contains any seeded name, phone number, national ID or DOB.
+- Golden audit lines: the three examples above must be reproduced exactly (apart from `time` and `request_id`).
 - Review against [roadmap §AI Zero Trust](roadmap.md): deny-by-default, least privilege.
 - Rubric: security correctness, test completeness, clarity of the policy definition.
 
