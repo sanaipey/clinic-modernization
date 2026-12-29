@@ -1,75 +1,84 @@
 # Setup: running the coding agent safely
 
-How to run the coding agent (Claude Code) against this repository inside the
-`clinic-agent` container, and why it is set up this way. This is the **baseline agent
-setup** for the LaunchCode course (Module 1, first recorded 2026-12-16). The security
-answers are **provisional** and will be revisited as the agentic system grows.
+This note explains how I run Claude Code (my coding agent) on this project inside a
+Docker container, and why I set it up the way I did. I first wrote it on 16 December 2026
+for Module 1 of the LaunchCode Agentic Engineer course. It is my starting point. I expect
+to change some of these choices as the course goes on.
 
-Full operating detail: [docs/runbooks/agent-container.md](docs/runbooks/agent-container.md).
-Design and accepted risks: [ADR-0009](docs/architecture/decisions/0009-coding-agent-container.md).
+If you want more detail, see the [agent container runbook](docs/runbooks/agent-container.md)
+and the [design decision record](docs/architecture/decisions/0009-coding-agent-container.md).
 
-## Quick reference
+## At a glance
 
-| Required item | Value | Detail |
-|---|---|---|
-| Docker build command | `docker compose --profile agent build agent` | §1 |
-| Docker run command | `docker compose --profile agent run --rm agent`, then `claude` inside | §2 |
-| Mounted path | this repository only (`./`) → `/workspace`; host `.env` masked by an empty read-only file | §2, §4 |
-| Network mode | user-defined bridge networks (not `host`): `agent_net` for internet egress, `data_net` internal for MySQL only | §2 |
-| Smoke-test prompt and command | headless `claude -p "Smoke test. Summarize this repository's structure ..."`, Read/Glob/Grep/Write only | §5 |
-| Smoke-test terminal output | copied verbatim, exit code 0 | §5 |
-| Security decisions | provisional answers, to be revisited during the course | §6 |
+| What | Answer |
+|---|---|
+| Build command | `docker compose --profile agent build agent` |
+| Run command | `docker compose --profile agent run --rm agent`, then type `claude` |
+| What the agent can see | Only this project folder, which shows up inside the container as `/workspace` |
+| Network | Two private Docker networks: one that can reach the internet, and one that can only reach the database |
+| Smoke test | I asked Claude to write a summary of the project to `/workspace/agent-summary.md` (section 5) |
+| Smoke test output | Copied exactly as it appeared (section 5) |
+| Security choices | Section 6 |
 
-## 1. Build
+## 1. Building the container
 
-From the repository root (Docker Desktop running, `.env` created from `.env.example`):
+Start Docker Desktop. Make sure you have a `.env` file (copy `.env.example` if you don't).
+Then, from the project folder, run:
 
 ```bash
 docker compose --profile agent build agent
 ```
 
-This builds `clinic-agent:0.2.0` from the root [`Dockerfile`](Dockerfile): the pinned
-LaunchCode course image plus Go 1.27.5, Node 26.15.0 and a MySQL client. The build context
-is empty (`Dockerfile.dockerignore`), so no project file, including `.env`, enters the image.
-Plain-Docker equivalent: `docker build --platform linux/amd64 -t clinic-agent:0.2.0 .`
+This creates an image called `clinic-agent:0.2.0` from the [`Dockerfile`](Dockerfile) in
+the project folder. It starts from the LaunchCode course image, which already has Claude
+Code, and adds the tools this project needs: Go 1.27.5, Node 26.15.0 and a MySQL client.
 
-## 2. Run
+No project files are copied into the image while it is built. That means my `.env` file,
+which holds the database passwords, can never end up inside the image.
+
+If you prefer plain Docker over Docker Compose, this does the same build:
+`docker build --platform linux/amd64 -t clinic-agent:0.2.0 .`
+
+## 2. Running the container
 
 ```bash
 docker compose --profile agent run --rm agent
 ```
 
-Then start the agent inside the container with `claude`. Exit with `exit`.
+That opens a shell inside the container. Type `claude` to start the agent, and `exit` to
+leave.
 
-The `agent` service in [`compose.yaml`](compose.yaml) applies these run options, so they
-cannot be forgotten on the command line:
+All the safety settings live in [`compose.yaml`](compose.yaml), so I don't have to remember
+to type them every time:
 
-| Option | Value |
+| Setting | What I chose |
 |---|---|
-| Mounted project folder | `./` (this repository only) → `/workspace` |
-| Masked file | `infrastructure/agent/empty.env` → `/workspace/.env` (read-only), hiding the host `.env` |
-| Claude login | named volume `claude-auth` → `/claude-auth` |
-| Caches | named volumes for `node_modules`, the Go build cache and Go modules |
-| Network mode | two user-defined bridge networks, not `host`: `agent_net` (internet egress) and `data_net` (internal, no internet; reaches MySQL only) |
-| Database access | `workbench_app` (SELECT only) and `workbench_it` (throwaway `workbench_it_*` databases only); never root |
-| Kernel privileges | `cap_drop: ALL` plus 5 file-ownership capabilities, `no-new-privileges`, `pids_limit: 4096` |
-| Not mounted | home directory, Desktop, Downloads, `~/.ssh`, cloud credential folders, the Docker socket |
+| Project folder | This folder only, shown inside as `/workspace` |
+| `.env` file | Replaced with an empty, read-only file, so the agent can't read my passwords |
+| Claude login | Saved in a separate Docker volume called `claude-auth`, so I only log in once |
+| Caches | Saved in Docker volumes, so installs are faster the next time |
+| Network | Two private Docker networks (not the Mac's own network). `agent_net` can reach the internet. `data_net` has no internet and only reaches MySQL |
+| Database | Two limited accounts: one can only read data, and one can only use throwaway test databases. Never the root account |
+| Extra limits | Most Linux admin powers are removed, the agent can't give itself more, and the number of processes is capped |
+| Not shared at all | My home folder, Desktop, Downloads, SSH keys, cloud logins and Docker itself |
 
-`--rm` deletes the container on exit, so everything outside the mounted paths is discarded.
+`--rm` deletes the container when I exit, so anything the agent left outside the project
+folder disappears.
 
-## 3. Persistent versus ephemeral
+## 3. What stays and what goes
 
-| Path in container | Lifetime | Used for |
+| Location inside the container | Does it survive after exit? | What it's for |
 |---|---|---|
-| `/workspace` | **Persistent**: it is this folder on the host | source code and the agent's intended output |
-| `/claude-auth` | Persistent (named volume) | the Claude login only |
-| `/workspace/frontend/node_modules`, `/root/.cache`, `/root/go` | Persistent (named volumes), disposable | dependency and build caches |
-| `/tmp` and everything else | **Ephemeral**: gone when the container exits | scratch files, temporary downloads |
+| `/workspace` | Yes. It is this project folder on my Mac | The code, and any files I asked the agent to write |
+| `/claude-auth` | Yes | The Claude login only |
+| `/workspace/frontend/node_modules`, `/root/.cache`, `/root/go` | Yes, but safe to delete | Downloaded packages and build caches |
+| `/tmp` and everything else | No. It's gone when the container exits | Scratch files and temporary downloads |
 
-## 4. Boundary verification (Step 4)
+## 4. Checking the boundaries (Step 4)
 
-Run inside the container with `docker compose --profile agent run --rm -T agent bash -s`
-and a check script. Output from 2026-12-16:
+I ran a short check script inside the container
+(`docker compose --profile agent run --rm -T agent bash -s`). This is the output from
+16 December 2026:
 
 ```
 == whoami / pwd
@@ -112,15 +121,18 @@ mysql resolves (data_net)
 api.anthropic.com HTTP 404
 ```
 
-Notes on that output:
-- **`/home` is visible but is not a mount.** It is the image's own empty directory
-  (`ls -la /home` shows only `.` and `..`, and `/proc/self/mountinfo` has no `/home` entry).
-- **`GPG_KEY` is not a secret.** It is the public fingerprint of the Python release-signing
-  key, set by the Python base image underneath the course image.
-- `api.anthropic.com HTTP 404` means the internet is reachable (the root URL has no page).
-- `.env` inside the container is the 160-byte masking file with no `=` lines.
+What this tells me:
+- My project is there, and my Mac's home folder, SSH keys, cloud logins and Docker are not.
+- `/home` shows up, but it's an empty folder that comes with the image. Nothing from my Mac
+  is in it.
+- `GPG_KEY` sounds like a secret but isn't. It's a public key ID that comes from the base
+  image.
+- The `.env` the agent sees is the empty stand-in file (160 bytes, no passwords).
+- The agent can reach the database and the internet. The 404 just means the Anthropic
+  website has no page at that address; the connection worked.
 
-Persistence check: one file written to `/tmp` and one to `/workspace`, then a fresh container:
+Then I checked what survives. I wrote one file to `/tmp` and one to `/workspace`, exited,
+and opened a fresh container:
 
 ```
 --- container 1: write one file to /tmp and one to /workspace, then exit
@@ -133,30 +145,34 @@ present  /workspace/persist-test.txt
 persist-test.txt
 ```
 
-(The test file was then deleted from the project folder.)
+The `/tmp` file was gone and the `/workspace` file was still there, on my Mac. I deleted
+the test file afterwards.
 
-## 5. Smoke test (Steps 5 and 6)
+## 5. Starting Claude and the smoke test (Steps 5 and 6)
 
-**First launch (Step 5).** The owner logged in once interactively:
-`docker compose --profile agent run --rm agent`, then `claude` and the browser sign-in. The
-course entrypoint copies the login to the `claude-auth` volume every 5 seconds, so later
-containers start already signed in.
+**Starting Claude (Step 5).** I opened the container, typed `claude`, and logged in through
+my browser. The course image saves the login to the `claude-auth` volume, so every
+container after that starts already logged in.
 
-**Smoke test (Step 6), run 2026-12-16.** Headless Claude Code inside the container, allowed
-only to read files and write one; shell commands and web access disabled:
+**The smoke test (Step 6), 16 December 2026.** I asked Claude to look through the project
+and write a short summary of it to `/workspace/agent-summary.md`. I only let it read files
+and write that one file. It could not run commands or use the web.
+
+This is the command I ran:
 
 ```bash
 docker compose --profile agent run --name clinic-agent-smoke -T agent bash -s < smoke.sh
 ```
 
-where `smoke.sh` runs, in `/workspace`:
+`smoke.sh` runs this inside the container:
 
 ```bash
 claude -p "Smoke test. Summarize this repository's structure: each top-level folder and what it contains, the tech stack, and the exact command that runs the full test suite. Keep it under 40 lines of Markdown. Write it to /workspace/agent-summary.md. Do not create or modify any other file. When done, reply with one line confirming the file path and its line count." \
   --allowedTools "Read,Glob,Grep,Write" --disallowedTools "Bash,WebFetch,WebSearch" --permission-mode acceptEdits
 ```
 
-Terminal output (copied; it took 63 s, and the container exited with code 0):
+Terminal output, copied exactly (it took 63 seconds and finished with exit code 0, which
+means no errors):
 
 ```
 $ claude --version
@@ -165,7 +181,7 @@ $ claude -p "<smoke-test prompt>" --allowedTools "Read,Glob,Grep,Write" --disall
 `/workspace/agent-summary.md` written — 38 lines.
 ```
 
-**After exit, on the host Mac:**
+Then I checked on my Mac:
 
 ```
 $ git status --short
@@ -175,70 +191,67 @@ $ wc -l < agent-summary.md
      144
 ```
 
-(`setup.md` was already there: it was drafted before the test.)
+The summary file was there on my Mac. The only other new file was this `setup.md`, which I
+had started before the test. I also looked at everything the agent changed inside the
+container (`docker diff`). Apart from the summary, it only wrote Claude's own session files
+and some scratch files in `/tmp`, and those were all deleted with the container. **Nothing
+on my Mac outside the project folder was touched.**
 
-Writes outside the mounted paths, from `docker diff clinic-agent-smoke` before the container
-was removed: only Claude's own session files under `/root/.claude` and `/root/.claude.json`,
-and task scratch files under `/tmp/claude-0`. All of them were in the container's throwaway
-layer and were deleted with it (`docker rm`). **Nothing was written to the host outside the
-project folder, and nothing in the project changed except the requested file.**
+**Result: it passed, but I found three things worth noting.**
+- **Claude got its own report wrong.** It said the file was 38 lines. It was actually 144,
+  far over the 40-line limit I set. I can't just take the agent's word for what it did; I
+  have to check.
+- **It handed part of the job to a helper agent (a "subagent").** My settings didn't block
+  that. Next time I'll block it too.
+- **It found two real mistakes in my README** (an old file location, and a folder wrongly
+  described as empty). I fixed both.
 
-**Result: passed, with two findings.**
-- **Self-report was wrong.** The agent said 38 lines; the file has 144 (115 non-empty), well
-  over the 40-line limit. The agent's own claims need checking, which is what later
-  evaluation steps are for.
-- **It used a subagent.** The `/tmp/claude-0/.../tasks/` file shows it delegated work, which
-  the tool lists above did not forbid. To restrict that, also disallow the agent/task tool.
-- It also found two real stale lines in `README.md` (the old agent-Dockerfile location, and
-  `demo/` described as empty). Both were corrected afterwards.
+I kept Claude's summary exactly as it wrote it, along with the terminal output, in
+[evaluations/smoke-test-2026-12-16/](evaluations/smoke-test-2026-12-16/agent-summary.md).
 
-The agent's file is kept **unedited** as evidence in
-[evaluations/smoke-test-2026-12-16/](evaluations/smoke-test-2026-12-16/agent-summary.md),
-with the raw terminal output.
-
-**Additional smoke tests (2026-12-22).** The other four example tasks were also run, each with
-only the tools it needed (web access and subagents disabled), and each result was checked
-independently on the host. Commands, unedited agent replies and the helper script are in
+**Four more smoke tests (22 December 2026).** I also tried the other four example tasks
+from the course. Each time I only gave Claude the tools that task needed, blocked web
+access and helper agents, and then checked the result myself. Everything is saved in
 [evaluations/smoke-tests-2026-12-22/](evaluations/smoke-tests-2026-12-22/README.md).
 
-| Task | Result | What the independent check found |
+| What I asked Claude to do | Result | What I found when I checked |
 |---|---|---|
-| Run the existing tests and summarize | Passed | Accurate: vet clean, Go packages `ok`, 26 Angular tests passed |
-| Create one low-risk test file | Passed | `logging_test.go` (2 tests, 6 subtests) passes on the host; kept |
-| Draft a short `DEVELOPMENT.md` | Draft **not adopted** | Its main command cannot work, and one claim was unsupported |
-| Linters and formatters, check-only | Passed, nothing changed | Prettier flags 16 frontend files; `validate.sh` doesn't run Prettier |
+| Run the project's tests and summarize the results | Passed | Its summary was correct |
+| Write one small, low-risk test file | Passed | The new test (`logging_test.go`) passes on my Mac, so I kept it |
+| Find gaps in the setup docs and draft a short `DEVELOPMENT.md` | Not used | Its main command could never work, and it made a claim it couldn't back up |
+| Run the code formatters in check-only mode | Passed, nothing changed | It correctly found 16 frontend files that aren't formatted, and noticed that my test script doesn't check formatting |
 
-Note: `claude -p` also reads standard input, so a script piped into `bash -s` should not
-contain commands after the `claude` line (they are consumed by Claude instead of run).
+One thing I learned: `claude -p` reads everything after it in a piped script, so any
+commands placed after it never run. Put the `claude` line last.
 
-## 6. Security decisions (provisional)
+## 6. Why I made these security choices (for now)
 
-**Why only the repository is mounted.** The agent needs the code, the database scripts and
-the git history, and nothing else. Leaving out the home directory keeps SSH keys, cloud
-credentials, other repositories and personal files physically unreachable, which is
-stronger than instructing the agent not to look.
+**Why the agent only sees this project folder.** It needs the code, the database scripts
+and the Git history, and nothing else. If my home folder isn't shared, the agent simply
+can't reach my SSH keys, cloud logins, other projects or personal files. That's much safer
+than telling it not to look.
 
-**Why the host `.env` is masked.** It holds the MySQL root password. The agent gets only the
-two least-privilege database accounts it needs for tests.
+**Why my `.env` file is hidden.** It holds the MySQL root password. The agent only gets the
+two limited database accounts it needs to run tests.
 
-**Why no Docker socket.** Access to the socket would let the agent start a container that
-mounts the whole Mac, which would undo every other boundary.
+**Why the agent can't use Docker.** If it could, it could start a new container with my
+whole Mac shared into it, which would undo every other protection.
 
-**Why these networks.** MySQL lives on an internal network with no internet route. The agent
-needs the internet for the Claude API, npm and Go modules, so it has one egress network.
-Egress is **not filtered yet**; an allow-list (Anthropic, npm registry, Go proxy) is a
-planned improvement.
+**Why two networks.** The database sits on a network with no internet access. The agent
+needs the internet to talk to Claude and to download packages, so it has a second network
+for that. Right now it can reach any website. Limiting it to just the sites it needs
+(Anthropic, npm and the Go package server) is on my to-do list.
 
-**Why the container runs as root.** The course image's harness and login persistence run as
-root. Capabilities are reduced and `no-new-privileges` is set. Running as a non-root user is
-a planned improvement.
+**Why it runs as root.** The course image needs it to keep the Claude login working. I
+removed most admin powers and stopped it from gaining new ones. Running as a regular user
+is also on my to-do list.
 
-**What is persistent and why.** Only source code (`/workspace`), the Claude login and caches
-persist. Everything else is discarded on exit, so stray downloads or scratch files cannot
-accumulate.
+**What survives and why.** Only the code, the Claude login and the caches. Everything else
+is thrown away on exit, so leftover files can't pile up.
 
-**What stays outside the container.** Git push credentials (pushes happen from the host after
-human review), real patient data (none exists in this project) and any production system.
+**What never goes into the container.** My GitHub and GitLab logins (I push from my Mac
+after reviewing the changes myself), real patient data (this project only has made-up
+data), and any real clinic system.
 
-**When to change this setup.** Only when the agent has a real, project-specific need for
-another tool, file, credential or network destination, and record the change here.
+**When I'll change this.** Only when the agent actually needs another tool, file, password
+or website for this project. When I do, I'll write down the change here.
